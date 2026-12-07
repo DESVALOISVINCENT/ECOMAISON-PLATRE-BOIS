@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bennes Bois Plâtre">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Bennes Bois &amp; Plâtre — VerdiCité</title>
+<style>
+/* ===== Charte VerdiCité : modifier ces couleurs pour l'aligner sur l'appli ECOMAISON ===== */
+:root{
+  /* charte verdicite.fr : anthracite #2E2E2E, vert #8EC640, jaune #EDBF4C, bleu #2EB5E6 */
+  --vert:#2e2e2e;        /* couleur principale (anthracite) */
+  --vert-fonce:#2e2e2e;
+  --vert-clair:#eef6e2;  /* vert pâle */
+  --accent:#8ec640;      /* vert VerdiCité */
+  --jaune:#edbf4c; --bleu:#2eb5e6;
+  --bois:#edbf4c;  --bois-clair:#fbf2d8; --bois-txt:#8a6510;
+  --platre:#2eb5e6; --platre-clair:#dff3fb; --platre-txt:#11739a;
+  --texte:#2e2e2e; --gris:#575757; --ligne:#e4e4e4; --fond:#f8f8f8; --blanc:#fff;
+  --alerte:#c0392b; --orange:#d9822b;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fond);color:var(--texte);font-family:"Segoe UI",Arial,"Noto Sans",Roboto,"Helvetica Neue",sans-serif;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:#fff;color:var(--texte);border-bottom:3px solid var(--accent);padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;display:flex;align-items:center;gap:12px}
+header.top .logo{display:grid;place-items:center;flex:none}
+header.top h1{font-family:Edmond,"Segoe UI",Arial,sans-serif;font-weight:700;font-size:17px;margin:0;line-height:1.15}
+header.top small{display:block;font-weight:400;color:var(--gris);font-size:13px}
+header.top .back{background:none;border:0;color:var(--texte);font-size:26px;padding:0 6px 0 0;cursor:pointer}
+main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.card{background:var(--blanc);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);border:1px solid var(--ligne)}
+.card h2{font-family:Edmond,"Segoe UI",Arial,sans-serif;font-size:15px;margin:0 0 10px;color:var(--texte);display:flex;align-items:center;gap:8px}
+.card h2 .num{background:var(--accent);color:var(--texte);font-weight:700;border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;flex:none}
+.muted{color:var(--gris);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ligne);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px;min-height:44px;line-height:1.2}
+.chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.chip.bois.on{background:var(--bois);border-color:var(--bois);color:var(--texte)}
+.chip.platre.on{background:var(--platre);border-color:var(--platre);color:var(--texte)}
+.chip.big{flex:1 1 40%;padding:16px 10px;font-size:16px;font-weight:600;border-radius:12px;text-align:center}
+.sub{margin-top:10px;padding:10px;border-radius:10px;background:var(--vert-clair)}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;border:1.5px solid var(--ligne);border-radius:10px;padding:11px 12px;background:#fff;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+label.f{display:block;font-size:13px;color:var(--gris);margin:10px 0 4px}
+.btn{border:0;border-radius:999px;padding:13px 16px;font-weight:600;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--vert);color:#fff}
+.btn.accent{background:var(--accent);color:var(--texte)}
+.btn.bois{background:var(--bois);color:var(--texte)}.btn.platre{background:var(--platre);color:var(--texte)}
+.btn.ghost{background:#fff;border:1.5px solid var(--ligne);color:var(--texte)}
+.btn.danger{background:#fff;border:1.5px solid var(--alerte);color:var(--alerte)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.hero{display:flex;flex-direction:column;gap:10px}
+.hero .btn{font-size:18px;min-height:64px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--vert-fonce)}
+.stat span{font-size:12px;color:var(--gris)}
+.stat.bois b{color:var(--bois-txt)} .stat.platre b{color:var(--platre-txt)}
+.stat{border-top:4px solid var(--accent)}.stat.bois{border-top-color:var(--bois)}.stat.platre{border-top-color:var(--platre)}
+.pass{display:flex;gap:12px;align-items:center;cursor:pointer}
+.pass .n{width:42px;height:42px;border-radius:12px;background:var(--vert-clair);color:var(--vert-fonce);display:grid;place-items:center;font-weight:700;flex:none}
+.pass .t{flex:1;min-width:0}
+.pass .t b{display:block;font-size:15px}
+.pass .t div{font-size:13px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass .kg{text-align:right;font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;margin-right:4px}
+.tag.bois{background:var(--bois-clair);color:var(--bois-txt)}
+.tag.platre{background:var(--platre-clair);color:var(--platre-txt)}
+.tag.pese{background:var(--vert-clair);color:#4f7a1a}
+.tag.compte{background:#fff3e0;color:#a35a12}
+.tag.estime{background:#fdecea;color:var(--alerte)}
+.tag.pro{background:#ede7f6;color:#5e35b1}
+.ligne{border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.ligne.bois{border-left:5px solid var(--bois)} .ligne.platre{border-left:5px solid var(--platre)}
+.ligne .t{flex:1;min-width:0;font-size:14px}
+.ligne .t b{display:block}
+.ligne button{background:none;border:0;font-size:20px;cursor:pointer;padding:6px;color:var(--gris)}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photos .ph{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#ddd}
+.photos .ph img{width:100%;height:100%;object-fit:cover}
+.photos .ph button{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:24px;height:24px;font-size:14px;cursor:pointer}
+.addph{width:76px;height:76px;border-radius:10px;border:2px dashed var(--accent);display:grid;place-items:center;color:var(--texte);font-size:28px;cursor:pointer;background:#fff}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--ligne);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+nav.tabs button{flex:1;border:0;background:none;padding:10px 4px 8px;font-size:12px;color:var(--gris);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .i{font-size:20px}
+nav.tabs button.on{color:var(--texte);font-weight:700;box-shadow:inset 0 3px 0 var(--accent)}
+.savebar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--ligne);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:10px;max-width:720px;margin:0 auto}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--fond);border-radius:18px 18px 0 0;z-index:51;padding:14px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease;max-width:720px;margin:0 auto}
+.sheet.open{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#c8d0cb;margin:0 auto 10px}
+.sheet h3{margin:0 0 10px;font-size:17px;color:var(--texte);font-family:Edmond,"Segoe UI",Arial,sans-serif}
+.seg{display:flex;background:#fff;border:1.5px solid var(--ligne);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:10px 4px;cursor:pointer;font-size:14px;min-height:48px;line-height:1.15}
+.seg button+button{border-left:1px solid var(--ligne)}
+.seg button.on{background:var(--vert);color:#fff;font-weight:600}
+.seg button small{display:block;font-size:11px;opacity:.8}
+.abq{max-height:38vh;overflow:auto;background:#fff;border:1.5px solid var(--ligne);border-radius:12px;margin-top:8px}
+.abq .fam{font-size:12px;font-weight:700;color:var(--gris);padding:8px 12px 4px;background:var(--fond);position:sticky;top:0}
+.abq .it{padding:10px 12px;border-top:1px solid var(--ligne);display:flex;gap:10px;cursor:pointer;font-size:14px}
+.abq .it span{flex:1}
+.abq .it b{white-space:nowrap;color:var(--vert-fonce)}
+.abq .it.on{background:var(--vert-clair);outline:2px solid var(--vert);outline-offset:-2px}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--ligne);border-radius:12px;overflow:hidden;background:#fff}
+.stepper button{width:56px;height:52px;border:0;background:var(--accent);font-size:24px;color:var(--vert-fonce);cursor:pointer}
+.stepper input{border:0;text-align:center;font-size:20px;font-weight:700;min-height:52px;border-radius:0}
+.result{margin-top:12px;padding:12px;border-radius:12px;background:var(--vert);color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.result b{font-size:22px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12px;color:var(--gris);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--ligne)}
+table.t td{padding:8px 4px;border-bottom:1px solid var(--ligne)}
+table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--vert-clair);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--vert-fonce);color:#fff;padding:12px 18px;border-radius:12px;z-index:80;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--gris);padding:24px 10px;font-size:14px}
+.warn{background:#fff6e5;border:1px solid #f0d49a;color:#7a5306;border-radius:10px;padding:10px;font-size:13px;margin-top:8px}
+.hidden{display:none!important}
+.switch{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#fff6e5;margin-top:10px;cursor:pointer;font-size:14px}
+.switch input{width:22px;height:22px;accent-color:var(--orange)}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="back hidden" id="hdrBack" aria-label="Retour">‹</button>
+  <div class="logo"><svg viewBox="0 0 249 208" width="44" height="37" role="img" aria-label="VerdiCité"><path fill="#2E2E2E" d="M26.8 119.4c-1.5 5-3 10.3-3.7 14.3-.7-4-2.3-9.3-3.7-14.3l-7.6-25.8H.7l16.5 51.1h11.6l16.6-51H34.3l-7.5 25.7ZM73.8 129.1V128c0-11-4.7-19.6-16.8-19.6-11 0-17.9 8.4-17.9 18.6 0 10.9 7.7 18.6 18.2 18.6 8.1 0 12-2.7 15.8-7.8l-6.8-4.9a9.7 9.7 0 0 1-8.4 4.4c-4 0-7.7-2.2-8.5-8h24.4ZM57 116.6a7 7 0 0 1 7 6.2H49.7c1-4.1 4-6.2 7.2-6.2ZM86.1 127.1c0-5.8 4.3-8.9 9.6-8.9v-10c-4.7 0-7.9 3-10 6.8.3-1.4.4-2.7.4-3.5v-2.4H76v35.6H86v-17.6ZM132 144.7V90h-10.3v22.7a14 14 0 0 0-10.4-4.4c-9.9 0-15.5 9-15.5 18.5 0 9.6 5.4 18.7 15.4 18.7 4.2 0 8-2 10.9-5.4v4.6h9.8Zm-18-8.3c-5.3 0-8-4.3-8-9.5s2.6-9.5 8-9.5c4.7 0 7.8 4 7.8 9.5 0 4.8-3.2 9.5-7.9 9.5ZM135.2 98.1c0 3.7 3 6.7 6.7 6.7 3.6 0 6.7-3 6.7-6.7 0-3.6-3-6.7-6.7-6.7s-6.7 3-6.7 6.7Zm11.8 46.6v-35.6h-10.5v35.6H147ZM56.3 196.7l-9.2-7.3a19 19 0 0 1-14 7c-10 0-17.7-8.1-17.7-18.8C15.4 167.2 23 159 33 159a19 19 0 0 1 13.7 6.7l9-7.7a28.5 28.5 0 0 0-22.6-10.4 30 30 0 0 0-30 30 29.8 29.8 0 0 0 53.1 19.1ZM62.6 153.4c0 4.2 3.5 7.7 7.7 7.7s7.8-3.5 7.8-7.7-3.6-7.7-7.8-7.7a7.8 7.8 0 0 0-7.7 7.7ZM76.2 207v-40.8h-12v40.8h12ZM83.9 166v11h5.7v30h11.7v-30h5.8v-11h-5.8v-14.5H89.6v14.6h-5.7ZM151.4 189v-1.4c0-12.6-5.5-22.4-19.3-22.4-12.6 0-20.5 9.6-20.5 21.2 0 12.6 8.8 21.4 20.8 21.4 9.3 0 13.8-3 18.1-8.9l-7.8-5.6c-2 3-5.1 5-9.6 5-4.7 0-8.9-2.5-9.7-9.3h28ZM134 144.1l-13 12.2 6 6.4 13-12.1-6-6.5Zm-2.1 30.6a8 8 0 0 1 8 7.1h-16.3c1.2-4.7 4.5-7 8.3-7Z"/><path fill="#8EC640" d="M185.8 53.3c-9 13.2-21.3 25-26.8 21.5-5.6-3.4-4.4-22.1-3.4-36 1-13.8 2-22.7 10.5-26.7 8.5-3.9 24.5-2.8 29.6 5.2 5 8-.8 22.6-9.9 36Z"/><path fill="#EDBF4C" d="M207 92.9c-16 1.3-32.8-.7-33.6-7.2-.9-6.5 14.4-17.4 25.8-25.4 11.4-7.9 19-12.7 27.4-8.7C235 55.8 244.2 69 241.2 78c-3 9-18 13.6-34.1 15Z"/><path fill="#2EB5E6" d="M195 132.7c-12.7-9.8-23.9-22.7-20-28 3.7-5.4 22.3-3.2 36.1-1.4 13.7 1.9 22.6 3.3 26 12 3.5 8.7 1.5 24.6-6.7 29.3-8.2 4.6-22.6-2.1-35.4-12Z"/></svg></div>
+  <h1 id="hdrTitle">Bennes Bois &amp; Plâtre<small id="hdrSub">VerdiCité</small></h1>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on"><span class="i">＋</span>Saisie</button>
+  <button data-tab="synth"><span class="i">▤</span>Synthèse</button>
+  <button data-tab="export"><span class="i">⇪</span>Export</button>
+  <button data-tab="reglages"><span class="i">⚙</span>Réglages</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
+
+<script>
+"use strict";
+/* ================= RÉFÉRENTIELS ================= */
+const ABAQUES = {"PMCB":[{"f":"Clôtures","o":"Portail","m":"Bois","kg":40.0},{"f":"Clôtures","o":"Panneaux clôture","m":"Bois","kg":40.0},{"f":"Clôtures","o":"Poteaux","m":"Bois","kg":20.0},{"f":"Clôtures","o":"Portillons","m":"Bois","kg":40.0},{"f":"Planchers, dalles","o":"Lames de terrasse (m²)","m":"Bois / plastique","kg":8.0},{"f":"Poutres","o":"Poutres bois","m":"Bois","kg":50.0},{"f":"Poteaux","o":"Poteaux bois","m":"Bois","kg":20.0},{"f":"Divers","o":"Appui de fenêtre","m":"Métal / bois","kg":20.0},{"f":"Divers","o":"Eléments coffrage bois","m":"Bois","kg":20.0},{"f":"Charpente","o":"Poteaux Bois","m":"Bois","kg":50.0},{"f":"Charpente","o":"Bastaing Bois","m":"Bois","kg":30.0},{"f":"Charpente","o":"Chevron Bois","m":"Bois","kg":10.0},{"f":"Charpente","o":"Liteau Bois","m":"Bois","kg":3.0},{"f":"Charpente","o":"Madrier Bois","m":"Bois","kg":30.0},{"f":"Charpente","o":"Planche / Chanlatte","m":"Bois","kg":10.0},{"f":"Charpente","o":"Traverse Bois","m":"Bois","kg":20.0},{"f":"Charpente","o":"Poutre Bois","m":"Bois","kg":20.0},{"f":"Cloisonnement","o":"Cloisons amovibles","m":"Bois","kg":50.0},{"f":"Cloisonnement","o":"Cloisons fixes","m":"Plâtre / bois","kg":40.0},{"f":"Cloisonnement","o":"Cloisons Vitrées","m":"Huisserie > bois","kg":50.0},{"f":"Planchers surélevés","o":"Dalles plachers techniques","m":"Plastique / métal / bois","kg":10.0},{"f":"Menuiseries intérieures","o":"Portes intérieures","m":"Bois","kg":30.0},{"f":"Menuiseries intérieures","o":"Portes coulissantes intérieures","m":"Bois","kg":20.0},{"f":"Menuiseries intérieures","o":"Escalier intérieur bois","m":"Bois","kg":100.0},{"f":"Menuiseries extérieures","o":"Portes coulissantes extérieures","m":"bois","kg":20.0},{"f":"Menuiseries extérieures","o":"Portes-fenêtres","m":"Bois","kg":40.0},{"f":"Menuiseries extérieures","o":"Fenêtres","m":"Bois","kg":60.0},{"f":"Menuiseries extérieures","o":"Châssis de toiture","m":"Bois","kg":20.0},{"f":"Menuiseries extérieures","o":"Volet battant/persienne","m":"Bois","kg":40.0},{"f":"Menuiseries extérieures","o":"Store/volet roulant","m":"Bois","kg":1.0},{"f":"Menuiseries extérieures","o":"Verrière","m":"Bois","kg":50.0},{"f":"Revêtements sols","o":"Parquet bois (m²)","m":"Bois","kg":6.0},{"f":"Revêtements sols","o":"Accessoire sol bois","m":"Bois","kg":0.5},{"f":"Revêtements sols","o":"Nez de marche","m":"Bois / métal","kg":1.0},{"f":"Revêtements sols","o":"Parquet bambou","m":"Bois","kg":10.0},{"f":"Revêtements sols","o":"Dalles OSB bois","m":"Bois","kg":10.0},{"f":"Revêtement murs & plafonds","o":"Panneaux Bois/lambris","m":"Bois","kg":50.0},{"f":"Revêtement murs & plafonds","o":"Panneaux fibrolithes","m":"Bois","kg":30.0}],"PLATRE":[{"f":"Plaques de plâtre","o":"Plaque de plâtre (BA13/15/18/25)","kg":40},{"f":"Plaques de plâtre","o":"Cloison fixe plâtre","kg":40},{"f":"Plaques de plâtre","o":"Plaque de sol plâtre","kg":10},{"f":"Dalles de plafond","o":"Dalle / faux plafond plâtre","kg":20}],"DEA":[{"f":"Assises/Sièges","o":"Grand canapé ou canapé d'angle","kg":70},{"f":"Assises/Sièges","o":"Canapé 2 places, méridienne","kg":50},{"f":"Assises/Sièges","o":"Convertible sans matelas (clic-clac, BZ)","kg":35},{"f":"Assises/Sièges","o":"Banc, fauteuil, angle de canapé","kg":20},{"f":"Assises/Sièges","o":"Siège de bureau et jardin, chaise longue","kg":12.5},{"f":"Assises/Sièges","o":"Chaise ou tabouret, chaise pour bébé (chaise haute), pouf, poire, hamac","kg":4.25},{"f":"Couchages","o":"Structure de lit superposée / Mezzanine","kg":80},{"f":"Couchages","o":"Matelas double, Sommier double","kg":30},{"f":"Couchages","o":"Surmatelas","kg":18},{"f":"Couchages","o":"Lit / Tête / Cadre de lit","kg":30},{"f":"Couchages","o":"Matelas/sommier simple (enfant, futon)","kg":10},{"f":"Couchages","o":"Couette (simple ou double), coussin, oreiller, traversin, sac de couchage","kg":1.25},{"f":"Tables et plans de travail","o":"Îlot de cuisine","kg":80},{"f":"Tables et plans de travail","o":"Table de grande taille","kg":50},{"f":"Tables et plans de travail","o":"Bureau, établi, secrétaire, table basse","kg":37.5},{"f":"Tables et plans de travail","o":"Table petite ou moyenne, table de jardin (bois ou métal)","kg":27.5},{"f":"Tables et plans de travail","o":"Mobilier enfant (bureau, table à langer)","kg":15},{"f":"Tables et plans de travail","o":"Plateau de table, table de chevet","kg":15},{"f":"Tables et plans de travail","o":"Table de jardin plastique, guéridon, console","kg":8.5},{"f":"Tables et plans de travail","o":"Tréteaux (par 2)","kg":4},{"f":"Rangements","o":"Armoire de grande taille","kg":150},{"f":"Rangements","o":"Bibliothèque, étagère au sol de grande taille","kg":100},{"f":"Rangements","o":"Meuble à métier, argentier, bahut, buffet, vaisselier","kg":75},{"f":"Rangements","o":"Armoire de petite taille","kg":50},{"f":"Rangements","o":"Meuble bas (cuisine, salon, chambre)","kg":37.5},{"f":"Rangements","o":"Bibliothèque ou étagère au sol de petite taille","kg":40},{"f":"Rangements","o":"Meuble bas salle de bain, caisson colonne","kg":19},{"f":"Rangements","o":"Penderie, étagère murale","kg":12.5},{"f":"Rangements","o":"Tiroir à caisson, bloc de tiroirs à roulette","kg":10},{"f":"Rangements","o":"Petit meuble de rangement (coffre, CD/DVD, malle)","kg":6},{"f":"Rangements","o":"Porte manteau, paravent, portant","kg":5},{"f":"Décoration textile","o":"Tapis, paillasson, stores, rideaux, voilages, accessoires (tringle), cadre décoratif mural","kg":1.6}],"ABJ":[{"f":"Matériel de bricolage dont l’outillage à main","o":"Outillage à main","kg":1},{"f":"Matériel de bricolage dont l’outillage à main","o":"Gros équipement de bricolage","kg":8},{"f":"Matériel de bricolage dont l’outillage à main","o":"Équipements de protection et accessoires","kg":0.4},{"f":"Articles d’entretien et d’aménagement du jardin","o":"Bâches","kg":2},{"f":"Articles d’entretien et d’aménagement du jardin","o":"Gros équipement de jardin","kg":15},{"f":"Articles d’entretien et d’aménagement du jardin","o":"Outillage à main","kg":1},{"f":"Articles d’entretien et d’aménagement du jardin","o":"Équipements de protection et accessoires","kg":1}],"JJ":[{"f":"Jeux de plein air","o":"Petits jeux de plein air (quilles, pistolet, toupies, billes, pelles et seaux...)","kg":0.4},{"f":"Jeux de plein air","o":"Grands jeux de plein air (bac à sable, toboggan, maison enfant...)","kg":10},{"f":"Jeux de plein air","o":"Jeux roulants (cycles enfants, porteurs, draisiennes...)","kg":3.7},{"f":"Jeux de société & puzzles","o":"Jeux de société & puzzles","kg":0.5},{"f":"Jeux d'intérieur","o":"Petits jeux d'intérieur (poupées, petites peluches < 60 cm, jeux de construction, figurines, voiturettes, petits jeux d'éveil, loisirs créatifs et déguisements…)","kg":0.7},{"f":"Jeux d'intérieur","o":"Grands jeux d'intérieur (peluche grande taille > 60 cm, boîte de kapla (ou équivalent), jeux de premier âge à fixer au bain/au lit/au sol…)","kg":1.5}]};
+const PRO_TYPES = ["Artisan","Autoentrepreneur","Entreprise du bâtiment","Services techniques publics","Suspicion de pro","Autre"];
+const MOTIFS = ["Travaux neufs","Rénovation","Débarras","Autre"];
+const VEHICULES = ["Voiture","Voiture + remorque","Utilitaire","Camion / benne","Autre"];
+const NATURES = {
+  "Bois":[
+    {k:"PMCB",l:"PMCB",d:"Produits et matériaux de construction",ab:"PMCB"},
+    {k:"DEA",l:"DEA",d:"Éléments d'ameublement",ab:"DEA"},
+    {k:"ABJ",l:"ABJ",d:"Articles de bricolage et jardin",ab:"ABJ"},
+    {k:"JJ",l:"JJ",d:"Jeux et jouets",ab:"JJ"},
+    {k:"DEIC",l:"DEIC",d:"",ab:null},
+    {k:"Autre",l:"Autre",d:"à préciser",ab:null}],
+  "Plâtre":[
+    {k:"Plaques",l:"Plaques de plâtre sans isolant",d:"",ab:"PLATRE",fam:"Plaques de plâtre"},
+    {k:"Dalles",l:"Dalles de plafond sans isolant",d:"",ab:"PLATRE",fam:"Dalles de plafond"},
+    {k:"Autre",l:"Autre",d:"à préciser",ab:"PLATRE"}]
+};
+const MODES = {pese:"Pesé",compte:"Compté (abaque)",estime:"Estimé"};
+
+/* ================= STOCKAGE (IndexedDB + repli mémoire) ================= */
+const Store = (()=>{
+  let db=null; const mem={passages:new Map(),photos:new Map()};
+  function open(){return new Promise(res=>{
+    try{
+      const rq=indexedDB.open("verdicite-bennes-bp",1);
+      rq.onupgradeneeded=()=>{const d=rq.result;d.createObjectStore("passages",{keyPath:"id"});d.createObjectStore("photos",{keyPath:"id"});};
+      rq.onsuccess=()=>{db=rq.result;res(true)};
+      rq.onerror=()=>res(false);
+    }catch(e){res(false)}
+  })}
+  function tx(st,mode,fn){return new Promise((res,rej)=>{
+    if(!db){try{res(fn(null))}catch(e){rej(e)}return}
+    const t=db.transaction(st,mode);const s=t.objectStore(st);let out;
+    const r=fn(s); if(r&&"onsuccess" in r){r.onsuccess=()=>{out=r.result}}
+    t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);
+  })}
+  return {
+    open,
+    get persistent(){return !!db},
+    all(st){return db?tx(st,"readonly",s=>s.getAll()):Promise.resolve([...mem[st].values()])},
+    get(st,id){return db?tx(st,"readonly",s=>s.get(id)):Promise.resolve(mem[st].get(id))},
+    put(st,o){return db?tx(st,"readwrite",s=>s.put(o)):Promise.resolve(mem[st].set(o.id,o))},
+    del(st,id){return db?tx(st,"readwrite",s=>s.delete(id)):Promise.resolve(mem[st].delete(id))},
+    clear(st){return db?tx(st,"readwrite",s=>s.clear()):Promise.resolve(mem[st].clear())}
+  };
+})();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let settings=LS.get("bbp-settings",{operateur:"",site:"",etude:""});
+const memSettings={...settings};
+
+/* ================= UTILITAIRES ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const frDate=s=>s?s.split("-").reverse().join("/"):"";
+const kg=v=>(Math.round((+v||0)*10)/10).toLocaleString("fr-FR")+" kg";
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2200)}
+const benneCls=b=>b==="Bois"?"bois":"platre";
+const natLabel=(b,k)=>{const n=(NATURES[b]||[]).find(x=>x.k===k);return n?n.l:k};
+const totalPassage=p=>(p.lignes||[]).reduce((s,l)=>s+(+l.poids||0),0);
+const apporteurLabel=p=>p.apporteur==="Professionnel"?("Pro · "+(p.proType==="Autre"&&p.proAutre?p.proAutre:(p.proType||"?"))):(p.apporteur||"?");
+
+/* compression photo */
+function compress(file,max=1280,q=.72){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const r=Math.min(1,max/Math.max(w,h));w=Math.round(w*r);h=Math.round(h*r);
+    const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+    c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",q)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("photo"))};img.src=url;
+})}
+let photoCb=null;
+$("#camInput").addEventListener("change",async e=>{
+  const files=[...e.target.files];e.target.value="";
+  for(const f of files){try{const blob=await compress(f);const id="ph_"+uid();await Store.put("photos",{id,blob,date:new Date().toISOString()});photoCb&&photoCb(id)}catch(err){toast("Photo non enregistrée")}}
+});
+function takePhoto(cb){photoCb=cb;$("#camInput").click()}
+const urlCache=new Map();
+async function photoURL(id){if(urlCache.has(id))return urlCache.get(id);const p=await Store.get("photos",id);if(!p)return"";const u=URL.createObjectURL(p.blob);urlCache.set(id,u);return u}
+async function fillThumbs(root){for(const im of root.querySelectorAll("img[data-ph]")){im.src=await photoURL(im.dataset.ph)}}
+
+/* boîte de confirmation (pas de confirm() natif) */
+function ask(msg,okLbl="Confirmer",danger=true){return new Promise(res=>{
+  openSheet(`<h3>${esc(msg)}</h3><div class="row" style="margin-top:14px"><button class="btn ghost" id="askNo">Annuler</button><button class="btn ${danger?"danger":"primary"}" id="askOk">${esc(okLbl)}</button></div>`);
+  $("#askNo").onclick=()=>{closeSheet();res(false)};$("#askOk").onclick=()=>{closeSheet();res(true)};
+})}
+
+/* ================= FEUILLE (bottom sheet) ================= */
+function openSheet(html){clearTimeout(closeSheet._t);const s=$("#sheet");s.innerHTML='<div class="grab"></div>'+html;$("#sheetBg").style.display="block";requestAnimationFrame(()=>s.classList.add("open"));s.scrollTop=0}
+function closeSheet(){const s=$("#sheet");s.classList.remove("open");$("#sheetBg").style.display="none";clearTimeout(closeSheet._t);closeSheet._t=setTimeout(()=>{if(!s.classList.contains("open"))s.innerHTML=""},250)}
+$("#sheetBg").onclick=closeSheet;
+
+/* ================= NAVIGATION ================= */
+let current="home";let draft=null;
+function setHeader(title,sub,back){$("#hdrTitle").innerHTML=esc(title)+'<small>'+esc(sub||"")+'</small>';$("#hdrBack").classList.toggle("hidden",!back)}
+function go(tab){current=tab;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$("#tabs").classList.remove("hidden");closeSheet();window.scrollTo(0,0);
+  ({home:renderHome,synth:renderSynth,export:renderExport,reglages:renderReglages})[tab]()}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$("#hdrBack").onclick=async()=>{if(draft&&draft._dirty&&!(await ask("Quitter sans enregistrer cet apport ?","Quitter")))return;draft=null;go("home")};
+
+/* ================= ACCUEIL ================= */
+async function renderHome(){
+  const sub=[settings.site||"Déchèterie non renseignée",settings.operateur].filter(Boolean).join(" · ");
+  setHeader("Bennes Bois & Plâtre",sub,false);
+  const all=(await Store.all("passages")).filter(p=>p.date===today()).sort((a,b)=>b.n-a.n);
+  let kb=0,kp=0,pro=0;all.forEach(p=>{p.lignes.forEach(l=>{if(l.benne==="Bois")kb+=+l.poids||0;else kp+=+l.poids||0});if(p.apporteur==="Professionnel")pro++});
+  $("#view").innerHTML=`
+  ${!settings.site||!settings.operateur?`<div class="warn" style="margin:0 0 12px">Renseignez la déchèterie et l'opérateur dans <b>Réglages</b> avant de commencer.</div>`:""}
+  ${!Store.persistent?`<div class="warn" style="margin:0 0 12px">Stockage local indisponible dans cet aperçu : les saisies seront perdues à la fermeture. Utilisez la version installée.</div>`:""}
+  <div class="hero card">
+    <div class="muted">${frDate(today())} — usager n° ${all.length?all[0].n+1:1}</div>
+    <div class="row">
+      <button class="btn bois" data-new="Bois">＋ Bois</button>
+      <button class="btn platre" data-new="Plâtre">＋ Plâtre</button>
+    </div>
+    <button class="btn accent" data-new="Bois,Plâtre">＋ Bois et plâtre</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>${all.length}</b><span>apports du jour<br>dont ${pro} pro</span></div>
+    <div class="stat bois"><b>${Math.round(kb)}</b><span>kg bois</span></div>
+    <div class="stat platre"><b>${Math.round(kp)}</b><span>kg plâtre</span></div>
+  </div>
+  <div class="card"><h2>Apports du jour</h2>
+    ${all.length?all.map(passCard).join('<hr style="border:0;border-top:1px solid var(--ligne);margin:10px 0">'):'<div class="empty">Aucun apport saisi aujourd\'hui.</div>'}
+  </div>`;
+  document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>newPassage(b.dataset.new.split(",")));
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>editPassage(await Store.get("passages",b.dataset.open)));
+}
+function passCard(p){
+  const modes=[...new Set(p.lignes.map(l=>l.mode))];
+  const nbObj=p.lignes.reduce((s,l)=>s+(+l.nombre||0),0);
+  return `<div class="pass" data-open="${p.id}">
+    <div class="n">${p.n}</div>
+    <div class="t"><b>${esc(apporteurLabel(p))}</b>
+      <div>${p.heure} · ${esc(p.motif||"motif ?")} · ${nbObj} objet${nbObj>1?"s":""} ${p.photos.length+p.lignes.reduce((s,l)=>s+l.photos.length,0)?"· 📷":""}</div>
+      <div>${p.bennes.map(b=>`<span class="tag ${benneCls(b)}">${b}</span>`).join("")}${modes.map(m=>`<span class="tag ${m}">${MODES[m].split(" ")[0]}</span>`).join("")}</div>
+    </div>
+    <div class="kg">${kg(totalPassage(p))}</div></div>`;
+}
+
+/* ================= SAISIE D'UN APPORT ================= */
+async function newPassage(bennes){
+  const all=(await Store.all("passages")).filter(p=>p.date===today());
+  const n=all.reduce((m,p)=>Math.max(m,p.n),0)+1;
+  draft={id:uid(),n,date:today(),heure:nowHM(),site:settings.site,operateur:settings.operateur,etude:settings.etude,
+    bennes:[...bennes],apporteur:"",proType:"",proAutre:"",vehicule:"",motif:"",motifDetail:"",refusPesee:false,lignes:[],photos:[],remarque:"",_new:true};
+  renderPassage();
+}
+function editPassage(p){if(!p)return;draft=JSON.parse(JSON.stringify(p));draft._new=false;renderPassage()}
+
+function renderPassage(){
+  const d=draft;current="passage";
+  $("#tabs").classList.add("hidden");
+  setHeader((d._new?"Nouvel apport":"Apport")+" · usager n° "+d.n,frDate(d.date)+" à "+d.heure,true);
+  const isPro=d.apporteur==="Professionnel";
+  $("#view").innerHTML=`
+  <div class="card"><h2><span class="num">1</span>Benne(s) concernée(s)</h2>
+    <div class="chips">${["Bois","Plâtre"].map(b=>`<button class="chip big ${benneCls(b)} ${d.bennes.includes(b)?"on":""}" data-benne="${b}">${b==="Bois"?"🪵 ":"◻ "}${b}</button>`).join("")}</div>
+  </div>
+
+  <div class="card"><h2><span class="num">2</span>Catégorie d'apporteur</h2>
+    <div class="chips">${["Particulier","Professionnel"].map(a=>`<button class="chip big ${d.apporteur===a?"on":""}" data-app="${a}">${a}</button>`).join("")}</div>
+    <div class="sub ${isPro?"":"hidden"}">
+      <div class="chips">${PRO_TYPES.map(t=>`<button class="chip ${d.proType===t?"on":""}" data-pro="${t}">${t}</button>`).join("")}</div>
+      <input type="text" id="proAutre" class="${d.proType==="Autre"?"":"hidden"}" style="margin-top:8px" placeholder="Préciser le type de professionnel" value="${esc(d.proAutre)}">
+    </div>
+    <label class="f">Véhicule (facultatif)</label>
+    <div class="chips">${VEHICULES.map(v=>`<button class="chip ${d.vehicule===v?"on":""}" data-veh="${v}" style="padding:8px 12px;min-height:38px;font-size:14px">${v}</button>`).join("")}</div>
+  </div>
+
+  <div class="card"><h2><span class="num">3</span>Motif du dépôt</h2>
+    <div class="chips">${MOTIFS.map(m=>`<button class="chip ${d.motif===m?"on":""}" data-motif="${m}">${m}</button>`).join("")}</div>
+    <label class="f">Détail du motif (facultatif : pièce, type de chantier…)</label>
+    <input type="text" id="motifDetail" placeholder="${d.motif==="Autre"?"Préciser le motif":"Ex. : cuisine, combles, déménagement…"}" value="${esc(d.motifDetail)}">
+  </div>
+
+  <div class="card"><h2><span class="num">4</span>Objets déposés</h2>
+    <label class="switch"><input type="checkbox" id="refus" ${d.refusPesee?"checked":""}> L'usager refuse la pesée → compter les objets (abaques Ecomaison)</label>
+    <div id="lignes" style="margin-top:10px"></div>
+    <button class="btn ghost block" id="addLigne" ${d.bennes.length?"":"disabled"}>＋ Ajouter un objet</button>
+    <div class="result" id="totBox"><span>Total déposé</span><b id="tot"></b></div>
+  </div>
+
+  <div class="card"><h2><span class="num">5</span>Photos de l'apport &amp; remarque</h2>
+    <div class="photos" id="pPhotos"></div>
+    <label class="f">Remarque</label>
+    <textarea id="remarque" placeholder="Observation, éléments non conformes, isolant présent…">${esc(d.remarque)}</textarea>
+  </div>
+  ${d._new?"":`<button class="btn danger block" id="delP" style="margin-bottom:12px">Supprimer cet apport</button>`}
+  <div class="savebar"><button class="btn ghost" id="cancelP">Annuler</button><button class="btn primary" id="saveP" style="flex:2">Enregistrer l'apport</button></div>`;
+  drawLignes();drawPassPhotos();
+
+  const V=$("#view");
+  V.querySelectorAll("[data-benne]").forEach(b=>b.onclick=()=>{const k=b.dataset.benne;
+    if(d.bennes.includes(k)){if(d.lignes.some(l=>l.benne===k)){toast("Supprimez d'abord les objets "+k);return}d.bennes=d.bennes.filter(x=>x!==k)}else d.bennes.push(k);
+    d._dirty=true;renderPassage()});
+  V.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>{d.apporteur=b.dataset.app;if(d.apporteur!=="Professionnel"){d.proType="";d.proAutre=""}d._dirty=true;renderPassage()});
+  V.querySelectorAll("[data-pro]").forEach(b=>b.onclick=()=>{d.proType=b.dataset.pro;d._dirty=true;renderPassage()});
+  V.querySelectorAll("[data-veh]").forEach(b=>b.onclick=()=>{d.vehicule=d.vehicule===b.dataset.veh?"":b.dataset.veh;d._dirty=true;renderPassage()});
+  V.querySelectorAll("[data-motif]").forEach(b=>b.onclick=()=>{d.motif=b.dataset.motif;d._dirty=true;renderPassage()});
+  $("#proAutre").oninput=e=>{d.proAutre=e.target.value;d._dirty=true};
+  $("#motifDetail").oninput=e=>{d.motifDetail=e.target.value;d._dirty=true};
+  $("#remarque").oninput=e=>{d.remarque=e.target.value;d._dirty=true};
+  $("#refus").onchange=e=>{d.refusPesee=e.target.checked;d._dirty=true};
+  $("#addLigne").onclick=()=>openLigne(null);
+  $("#cancelP").onclick=()=>$("#hdrBack").click();
+  $("#saveP").onclick=savePassage;
+  if($("#delP"))$("#delP").onclick=async()=>{if(!(await ask("Supprimer définitivement l'apport n° "+d.n+" ?","Supprimer")))return;
+    for(const id of allPhotoIds(d))await Store.del("photos",id);await Store.del("passages",d.id);draft=null;toast("Apport supprimé");go("home")};
+}
+const allPhotoIds=p=>[...p.photos,...p.lignes.flatMap(l=>l.photos)];
+function drawLignes(){
+  const d=draft;const box=$("#lignes");
+  box.innerHTML=d.lignes.length?d.lignes.map((l,i)=>`<div class="ligne ${benneCls(l.benne)}">
+    <div class="t"><b>${l.nombre||"–"} × ${esc(l.objet||natLabel(l.benne,l.nature))}</b>
+      <span class="muted">${l.benne} · ${esc(natLabel(l.benne,l.nature))}${l.natureAutre?" ("+esc(l.natureAutre)+")":""}</span><br>
+      <span class="tag ${l.mode}">${MODES[l.mode]}</span>${l.mode==="compte"?`<span class="muted">${String(l.kgU).replace(".",",")} kg/u</span>`:""} ${l.photos.length?"📷"+l.photos.length:""}</div>
+    <b style="white-space:nowrap">${kg(l.poids)}</b>
+    <button data-edit="${i}" aria-label="Modifier">✎</button></div>`).join(""):'<div class="empty" style="padding:10px">Aucun objet. Appuyez sur « Ajouter un objet ».</div>';
+  box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openLigne(+b.dataset.edit));
+  $("#tot").textContent=kg(totalPassage(d));
+}
+function drawPassPhotos(){
+  const d=draft;const box=$("#pPhotos");
+  box.innerHTML=d.photos.map(id=>`<div class="ph"><img data-ph="${id}" alt=""><button data-rm="${id}">×</button></div>`).join("")+`<button class="addph" id="addPP" aria-label="Ajouter une photo">📷</button>`;
+  fillThumbs(box);
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{d.photos=d.photos.filter(x=>x!==b.dataset.rm);d._dirty=true;drawPassPhotos()});
+  $("#addPP").onclick=()=>takePhoto(id=>{d.photos.push(id);d._dirty=true;drawPassPhotos()});
+}
+async function savePassage(){
+  const d=draft;
+  if(!d.bennes.length)return toast("Choisissez au moins une benne");
+  if(!d.apporteur)return toast("Indiquez la catégorie d'apporteur");
+  if(d.apporteur==="Professionnel"&&!d.proType)return toast("Précisez le type de professionnel");
+  if(!d.motif)return toast("Indiquez le motif du dépôt");
+  if(!d.lignes.length)return toast("Ajoutez au moins un objet déposé");
+  const o={...d};delete o._dirty;delete o._new;o.maj=new Date().toISOString();
+  await Store.put("passages",o);draft=null;toast("Apport n° "+o.n+" enregistré ✓");go("home");
+}
+
+/* ================= AJOUT / MODIF D'UN OBJET ================= */
+function openLigne(idx){
+  const d=draft;
+  const src=idx==null?null:d.lignes[idx];
+  const L=src?JSON.parse(JSON.stringify(src)):{id:uid(),benne:d.bennes[0],nature:"",natureAutre:"",mode:d.refusPesee?"compte":"pese",objet:"",kgU:0,nombre:1,poids:0,photos:[]};
+  let q="";
+  function abList(){const n=(NATURES[L.benne]||[]).find(x=>x.k===L.nature);if(!n||!n.ab)return[];let l=ABAQUES[n.ab]||[];if(n.fam)l=l.filter(x=>x.f===n.fam);return l}
+  function calc(){if(L.mode==="compte")L.poids=Math.round(num(L.kgU)*num(L.nombre)*100)/100}
+  function draw(){
+    const nat=NATURES[L.benne]||[];const ab=abList();const hasAb=ab.length>0;
+    if(L.mode==="compte")calc();
+    const filtered=ab.filter(x=>!q||(x.o+" "+x.f).toLowerCase().includes(q.toLowerCase()));
+    let fam="";
+    openSheet(`<h3>${src?"Modifier":"Ajouter"} un objet</h3>
+      ${d.bennes.length>1?`<label class="f">Benne</label><div class="chips">${d.bennes.map(b=>`<button class="chip ${benneCls(b)} ${L.benne===b?"on":""}" data-lb="${b}">${b}</button>`).join("")}</div>`:`<div class="muted">Benne <span class="tag ${benneCls(L.benne)}">${L.benne}</span></div>`}
+      <label class="f">Nature de l'objet</label>
+      <div class="chips">${nat.map(n=>`<button class="chip ${L.nature===n.k?"on":""}" data-nat="${n.k}" title="${esc(n.d)}">${esc(n.l)}${n.d&&L.benne==="Bois"?`<br><small style="font-size:11px;opacity:.8">${esc(n.d)}</small>`:""}</button>`).join("")}</div>
+      <input type="text" id="natAutre" class="${L.nature==="Autre"||L.nature==="DEIC"?"":"hidden"}" style="margin-top:8px" placeholder="Préciser la nature" value="${esc(L.natureAutre)}">
+      ${L.nature?`
+      <label class="f">Méthode</label>
+      <div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-mode="${k}" class="${L.mode===k?"on":""}">${v.split(" ")[0]}<small>${k==="pese"?"poids réel":k==="compte"?(hasAb?"nombre × abaque":"nombre × poids u."):"à l'œil"}</small></button>`).join("")}</div>
+      ${L.mode==="compte"&&hasAb?`
+        <label class="f">Objet (abaque Ecomaison)</label>
+        <input type="search" id="abq" placeholder="Rechercher : porte, chevron, armoire…" value="${esc(q)}">
+        <div class="abq">${filtered.map(x=>{const h=x.f!==fam?`<div class="fam">${esc(fam=x.f)}</div>`:"";return h+`<div class="it ${L.objet===x.o?"on":""}" data-o="${esc(x.o)}" data-kg="${x.kg}"><span>${esc(x.o)}${x.m?` <span class="muted">· ${esc(x.m)}</span>`:""}</span><b>${String(x.kg).replace(".",",")} kg</b></div>`}).join("")||'<div class="empty">Aucun objet trouvé</div>'}</div>`:""}
+      ${L.mode==="compte"&&!hasAb?`<label class="f">Description de l'objet</label><input type="text" id="objLib" value="${esc(L.objet)}" placeholder="Ex. : palette, caisse, panneau…">
+        <label class="f">Poids unitaire estimé (kg) — pas d'abaque pour cette nature</label><input type="number" inputmode="decimal" id="kgU" value="${L.kgU||""}">`:""}
+      ${L.mode!=="compte"?`<label class="f">Description de l'objet (facultatif)</label><input type="text" id="objLib" value="${esc(L.objet)}" placeholder="Ex. : chutes de chevrons, lot de plaques…">`:""}
+      <label class="f">Nombre d'objets</label>
+      <div class="stepper"><button data-st="-1">−</button><input type="number" inputmode="numeric" id="nb" value="${L.nombre}"><button data-st="1">＋</button></div>
+      ${L.mode!=="compte"?`<label class="f">${L.mode==="pese"?"Poids pesé (kg)":"Poids estimé (kg)"}</label><input type="number" inputmode="decimal" id="poids" value="${L.poids||""}" placeholder="kg">`:""}
+      ${L.mode==="compte"?`<div class="result"><span>${L.nombre||0} × ${String(L.kgU||0).replace(".",",")} kg</span><b>${kg(L.poids)}</b></div>`:""}
+      <label class="f">Photo de l'objet</label>
+      <div class="photos" id="lPhotos"></div>`:'<div class="muted" style="margin-top:10px">Choisissez la nature de l\'objet.</div>'}
+      <div class="row" style="margin-top:16px">
+        ${src?`<button class="btn danger" id="lDel">Supprimer</button>`:`<button class="btn ghost" id="lCancel">Annuler</button>`}
+        <button class="btn primary" id="lOk" style="flex:2" ${L.nature?"":"disabled"}>Valider l'objet</button>
+      </div>`);
+    const S=$("#sheet");
+    S.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{if(L.benne!==b.dataset.lb){L.benne=b.dataset.lb;L.nature="";L.objet="";L.kgU=0}draw()});
+    S.querySelectorAll("[data-nat]").forEach(b=>b.onclick=()=>{if(L.nature!==b.dataset.nat){L.nature=b.dataset.nat;L.objet="";L.kgU=0;q=""}draw()});
+    S.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{L.mode=b.dataset.mode;if(L.mode!=="compte"){L.kgU=0;if(abList().some(x=>x.o===L.objet))L.objet=""}else{L.poids=0}draw()});
+    S.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{L.objet=b.dataset.o;L.kgU=+b.dataset.kg;draw()});
+    S.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{L.nombre=Math.max(0,num(L.nombre)+(+b.dataset.st));draw()});
+    const on=(id,ev,fn)=>{const e=$(id);if(e)e[ev]=fn};
+    on("#natAutre","oninput",e=>L.natureAutre=e.target.value);
+    on("#objLib","oninput",e=>L.objet=e.target.value);
+    on("#kgU","oninput",e=>{L.kgU=num(e.target.value);calc();const r=S.querySelector(".result");if(r)r.innerHTML=`<span>${L.nombre||0} × ${String(L.kgU).replace(".",",")} kg</span><b>${kg(L.poids)}</b>`});
+    on("#nb","oninput",e=>{L.nombre=num(e.target.value);if(L.mode==="compte"){calc();const r=S.querySelector(".result");if(r)r.innerHTML=`<span>${L.nombre} × ${String(L.kgU).replace(".",",")} kg</span><b>${kg(L.poids)}</b>`}});
+    on("#poids","oninput",e=>L.poids=num(e.target.value));
+    on("#abq","oninput",e=>{q=e.target.value;const pos=e.target.selectionStart;draw();const n=$("#abq");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
+    const lp=$("#lPhotos");
+    if(lp){lp.innerHTML=L.photos.map(id=>`<div class="ph"><img data-ph="${id}" alt=""><button data-rm="${id}">×</button></div>`).join("")+`<button class="addph" id="addLP">📷</button>`;
+      fillThumbs(lp);lp.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{L.photos=L.photos.filter(x=>x!==b.dataset.rm);draw()});
+      $("#addLP").onclick=()=>takePhoto(id=>{L.photos.push(id);draw()});}
+    on("#lCancel","onclick",closeSheet);
+    on("#lDel","onclick",()=>{d.lignes.splice(idx,1);d._dirty=true;closeSheet();drawLignes()});
+    on("#lOk","onclick",()=>{
+      if((L.nature==="Autre"||L.nature==="DEIC")&&!L.natureAutre.trim()&&L.nature==="Autre")return toast("Précisez la nature");
+      if(!(num(L.nombre)>0))return toast("Indiquez le nombre d'objets");
+      if(L.mode==="compte"){if(!(num(L.kgU)>0))return toast(abList().length?"Choisissez l'objet dans l'abaque":"Indiquez le poids unitaire estimé");calc()}
+      else if(!(num(L.poids)>0))return toast(L.mode==="pese"?"Saisissez le poids pesé":"Saisissez le poids estimé");
+      L.nombre=num(L.nombre);L.poids=num(L.poids);
+      if(idx==null)d.lignes.push(L);else d.lignes[idx]=L;d._dirty=true;closeSheet();drawLignes();
+    });
+  }
+  draw();
+}
+
+/* ================= SYNTHÈSE ================= */
+let synthScope="jour";
+async function renderSynth(){
+  setHeader("Synthèse",settings.site||"",false);
+  const all=await Store.all("passages");
+  const P=synthScope==="jour"?all.filter(p=>p.date===today()):all;
+  const lignes=P.flatMap(p=>p.lignes.map(l=>({...l,p})));
+  const tot=lignes.reduce((s,l)=>s+l.poids,0)||0;
+  const group=(keyFn,rows,isPass)=>{const m=new Map();rows.forEach(r=>{const k=keyFn(r);const o=m.get(k)||{n:0,bois:0,platre:0,kg:0,obj:0};
+      if(isPass){o.n++;r.lignes.forEach(l=>{o[benneCls(l.benne)]+=l.poids;o.kg+=l.poids;o.obj+=l.nombre})}else{o.n++;o.kg+=r.poids;o.obj+=r.nombre;o[benneCls(r.benne)]+=r.poids}
+      m.set(k,o)});return [...m.entries()].sort((a,b)=>b[1].kg-a[1].kg)};
+  const tbl=(title,rows,first,showN=true)=>`<div class="card"><h2>${title}</h2>${rows.length?`<table class="t"><tr><th>${first}</th>${showN?'<th class="r">Nb</th>':""}<th class="r">Objets</th><th class="r">Bois</th><th class="r">Plâtre</th><th class="r">%</th></tr>
+    ${rows.map(([k,o])=>`<tr><td>${esc(k)}<div class="bar"><i style="width:${tot?o.kg/tot*100:0}%"></i></div></td>${showN?`<td class="r">${o.n}</td>`:""}<td class="r">${o.obj}</td><td class="r">${Math.round(o.bois)}</td><td class="r">${Math.round(o.platre)}</td><td class="r">${tot?Math.round(o.kg/tot*100):0}%</td></tr>`).join("")}</table><div class="muted" style="margin-top:6px">Poids en kg</div>`:'<div class="empty">Pas de données</div>'}</div>`;
+  const byApp=group(p=>p.apporteur==="Professionnel"?"Pro – "+(p.proType||"?"):"Particulier",P,true);
+  const byCat=group(p=>p.apporteur||"?",P,true);
+  const byMotif=group(p=>p.motif||"?",P,true);
+  const byNat=group(l=>l.benne+" – "+natLabel(l.benne,l.nature),lignes,false);
+  const byMode=group(l=>MODES[l.mode],lignes,false);
+  const days=[...new Set(all.map(p=>p.date))].length;
+  $("#view").innerHTML=`
+    <div class="seg" style="margin-bottom:12px"><button data-sc="jour" class="${synthScope==="jour"?"on":""}">Aujourd'hui</button><button data-sc="tout" class="${synthScope==="tout"?"on":""}">Toute l'étude<small>${days} jour${days>1?"s":""}</small></button></div>
+    <div class="stats"><div class="stat"><b>${P.length}</b><span>apports</span></div><div class="stat bois"><b>${Math.round(lignes.filter(l=>l.benne==="Bois").reduce((s,l)=>s+l.poids,0))}</b><span>kg bois</span></div><div class="stat platre"><b>${Math.round(lignes.filter(l=>l.benne==="Plâtre").reduce((s,l)=>s+l.poids,0))}</b><span>kg plâtre</span></div></div>
+    ${tbl("Particuliers / professionnels",byCat,"Catégorie")}
+    ${tbl("Détail par type d'apporteur",byApp,"Apporteur")}
+    ${tbl("Nature des objets",byNat,"Nature",false)}
+    ${tbl("Motif des dépôts",byMotif,"Motif")}
+    ${tbl("Méthode d'évaluation du poids",byMode,"Méthode",false)}
+    <div class="muted" style="padding:0 4px">Refus de pesée : ${P.filter(p=>p.refusPesee).length} apport(s) sur ${P.length}.</div>`;
+  document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{synthScope=b.dataset.sc;renderSynth()});
+}
+
+/* ================= EXPORT ================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+async function makeZip(files){ // files: [{name, data:Uint8Array}] — ZIP sans compression
+  const enc=new TextEncoder();const parts=[];const central=[];let off=0;
+  const dt=new Date();const dosT=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);const dosD=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+  for(const f of files){const nm=enc.encode(f.name);const crc=CRC(f.data);const sz=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dosT,true);h.setUint16(12,dosD,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dosT,true);c.setUint16(14,dosD,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+sz}
+  const cs=central.reduce((s,a)=>s+a.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+function slug(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"site"}
+async function buildCSV(P,photoNames){
+  const H=["Date","Heure","Déchèterie","Opérateur","Étude","N° usager","Catégorie apporteur","Type de professionnel","Précision apporteur","Véhicule","Motif","Détail motif","Refus pesée","Benne","Nature","Précision nature","Objet","Méthode","Nombre","Poids unitaire (kg)","Poids (kg)","Photos objet","Photos apport","Remarque"];
+  const q=v=>{v=v==null?"":String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const n=v=>String(Math.round((+v||0)*1000)/1000).replace(".",",");
+  const rows=[H];
+  P.sort((a,b)=>(a.date+a.heure+String(a.n).padStart(4,"0")).localeCompare(b.date+b.heure+String(b.n).padStart(4,"0")));
+  for(const p of P)for(const l of p.lignes)rows.push([frDate(p.date),p.heure,p.site,p.operateur,p.etude,p.n,p.apporteur,p.proType,p.proAutre,p.vehicule,p.motif,p.motifDetail,p.refusPesee?"Oui":"Non",l.benne,natLabel(l.benne,l.nature),l.natureAutre,l.objet,MODES[l.mode],n(l.nombre),l.mode==="compte"?n(l.kgU):"",n(l.poids),l.photos.map(id=>photoNames.get(id)).join(" "),p.photos.map(id=>photoNames.get(id)).join(" "),p.remarque]);
+  return "﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n");
+}
+async function exportData(withPhotos,scope){
+  const all=await Store.all("passages");const P=scope==="jour"?all.filter(p=>p.date===today()):all;
+  if(!P.length)return toast("Rien à exporter");
+  const names=new Map();const files=[];
+  for(const p of P){let i=0;for(const id of allPhotoIds(p)){i++;const nm=`photos/${p.date}_usager${String(p.n).padStart(3,"0")}_${i}.jpg`;names.set(id,nm.replace("photos/",""));
+    if(withPhotos){const ph=await Store.get("photos",id);if(ph)files.push({name:nm,data:new Uint8Array(await ph.blob.arrayBuffer())})}}}
+  const csv=await buildCSV(P,names);const base=`Bennes_bois_platre_${slug(settings.site)}_${scope==="jour"?today():"etude"}`;
+  let blob,fname;
+  if(withPhotos){files.unshift({name:base+".csv",data:new TextEncoder().encode(csv)});blob=await makeZip(files);fname=base+".zip"}
+  else{blob=new Blob([csv],{type:"text/csv;charset=utf-8"});fname=base+".csv"}
+  const file=new File([blob],fname,{type:blob.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[file],title:fname});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Export prêt : "+fname);
+}
+async function renderExport(){
+  setHeader("Export des données",settings.site||"",false);
+  const all=await Store.all("passages");const ph=await Store.all("photos");
+  const nT=all.filter(p=>p.date===today()).length;
+  $("#view").innerHTML=`
+  <div class="card"><h2>Aujourd'hui (${nT} apport${nT>1?"s":""})</h2>
+    <div class="hero"><button class="btn primary" data-ex="jour" data-ph="1">Exporter tableau + photos (.zip)</button>
+    <button class="btn ghost" data-ex="jour" data-ph="0">Tableau seul (.csv, ouvrable dans Excel)</button></div></div>
+  <div class="card"><h2>Toute l'étude (${all.length} apports · ${ph.length} photos)</h2>
+    <div class="hero"><button class="btn primary" data-ex="tout" data-ph="1">Exporter tableau + photos (.zip)</button>
+    <button class="btn ghost" data-ex="tout" data-ph="0">Tableau seul (.csv)</button></div></div>
+  <div class="card"><h2>Format</h2><div class="muted">Une ligne par objet déposé, avec la date, le n° d'usager, l'apporteur, le motif, la benne, la nature, la méthode (pesé / compté avec abaque / estimé), le nombre et le poids. Les photos sont nommées <b>date_usagerNNN_n.jpg</b> et rappelées dans le tableau.</div></div>`;
+  document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await exportData(b.dataset.ph==="1",b.dataset.ex)}catch(e){toast("Échec de l'export")}b.disabled=false});
+}
+
+/* ================= RÉGLAGES ================= */
+function renderReglages(){
+  setHeader("Réglages","",false);
+  $("#view").innerHTML=`
+  <div class="card"><h2>Étude en cours</h2>
+    <label class="f">Déchèterie</label><input type="text" id="sSite" value="${esc(settings.site)}" placeholder="Nom de la déchèterie">
+    <label class="f">Opérateur</label><input type="text" id="sOp" value="${esc(settings.operateur)}" placeholder="Prénom Nom">
+    <label class="f">Étude / client (facultatif)</label><input type="text" id="sEt" value="${esc(settings.etude)}" placeholder="Ex. : Ecomaison – caractérisation bennes">
+    <button class="btn primary block" id="sSave" style="margin-top:14px">Enregistrer</button></div>
+  <div class="card"><h2>Abaques Ecomaison utilisés</h2>
+    <div class="muted">PMCB (éléments bois et plâtre) : ${ABAQUES.PMCB.length+ABAQUES.PLATRE.length} objets · DEA : ${ABAQUES.DEA.length} · ABJ : ${ABAQUES.ABJ.length} · JJ : ${ABAQUES.JJ.length}. Pas d'abaque pour DEIC et « Autre » : saisir un poids unitaire estimé.</div></div>
+  <div class="card"><h2>Données</h2>
+    <div class="muted" style="margin-bottom:10px">Les saisies restent sur cet appareil (fonctionne hors connexion). Exportez avant d'effacer.</div>
+    <button class="btn danger block" id="sClear">Effacer toutes les saisies et photos</button></div>
+  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois & Plâtre · v1.1</div>`;
+  $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
+  $("#sClear").onclick=async()=>{if(!(await ask("Effacer toutes les saisies et photos de cet appareil ?","Tout effacer")))return;await Store.clear("passages");await Store.clear("photos");toast("Données effacées");go("home")};
+}
+
+/* ================= DÉMARRAGE ================= */
+(async()=>{
+  await Store.open();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js")}catch(e){}
+  if(!settings.site||!settings.operateur)go("reglages");else go("home");
+})();
+</script>
+</body>
+</html>
