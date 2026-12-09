@@ -127,6 +127,9 @@ table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
 .empty{text-align:center;color:var(--gris);padding:24px 10px;font-size:14px}
 .warn{background:#fff6e5;border:1px solid #f0d49a;color:#7a5306;border-radius:10px;padding:10px;font-size:13px;margin-top:8px}
 .hidden{display:none!important}
+.exbox{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--vert-clair);border-left:4px solid var(--accent);font-size:13.5px;line-height:1.4}
+.exbox b{display:block;margin-bottom:2px}
+.linkbtn{background:none;border:0;color:var(--platre-txt);font-size:13px;font-weight:600;cursor:pointer;padding:4px 0}
 .switch{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#fff6e5;margin-top:10px;cursor:pointer;font-size:14px}
 .switch input{width:22px;height:22px;accent-color:var(--orange)}
 </style>
@@ -166,17 +169,40 @@ const MOTIFS = ["Travaux neufs","Rénovation","Débarras","Autre"];
 const VEHICULES = ["Voiture","Voiture + remorque","Utilitaire","Camion / benne","Autre"];
 const NATURES = {
   "Bois":[
-    {k:"PMCB",l:"PMCB",d:"Produits et matériaux de construction",ab:"PMCB"},
-    {k:"DEA",l:"DEA",d:"Éléments d'ameublement",ab:"DEA"},
-    {k:"ABJ",l:"ABJ",d:"Articles de bricolage et jardin",ab:"ABJ"},
-    {k:"JJ",l:"JJ",d:"Jeux et jouets",ab:"JJ"},
-    {k:"DEIC",l:"DEIC",d:"",ab:null},
-    {k:"Autre",l:"Autre",d:"à préciser",ab:null}],
+    {k:"PMCB",l:"PMCB",d:"Produits et matériaux de construction du bâtiment",ab:"PMCB",
+     ex:"portes, fenêtres, volets, escalier, parquet, lambris, plinthes, poutres, chevrons, bastaings, planches de chantier, panneaux OSB, éléments de coffrage, lames de terrasse, portail, clôture et poteaux bois",
+     no:"meubles (→ DEA)"},
+    {k:"DEA",l:"DEA",d:"Déchets d'éléments d'ameublement",ab:"DEA",
+     ex:"armoire, commode, buffet, étagère, bibliothèque, chaise, table, bureau, lit et sommier bois, caissons et façades de cuisine, salon de jardin en bois",
+     no:"portes et fenêtres (→ PMCB)"},
+    {k:"ABJ",l:"ABJ",d:"Articles de bricolage et de jardin",ab:"ABJ",
+     ex:"outils à manche bois (pelle, râteau, marteau…), établi, tréteaux, escabeau ou échelle en bois, gros équipement de jardin en bois",
+     no:"mobilier de jardin (→ DEA)"},
+    {k:"JJ",l:"JJ",d:"Jeux et jouets",ab:"JJ",
+     ex:"jouets en bois, jeux de construction, maison de poupée, cheval à bascule, draisienne, bac à sable, cabane ou toboggan enfant, jeux de société",
+     no:""},
+    {k:"DEIC",l:"DEIC",d:"Déchets d'emballages industriels et commerciaux",ab:null,
+     ex:"palettes, cagettes, caisses et caisses-palettes, tourets de câble, cales et emballages de transport en bois",
+     no:"bois de construction ou meubles (→ PMCB, DEA)"},
+    {k:"Autre",l:"Autre",d:"Bois hors filières Ecomaison – à préciser",ab:null,
+     ex:"chutes ou morceaux de bois non identifiables, bois brut, objets en bois hors catégories ci-dessus",
+     no:"palettes et emballages (→ DEIC)"}],
   "Plâtre":[
-    {k:"Plaques",l:"Plaques de plâtre sans isolant",d:"",ab:"PLATRE",fam:"Plaques de plâtre"},
-    {k:"Dalles",l:"Dalles de plafond sans isolant",d:"",ab:"PLATRE",fam:"Dalles de plafond"},
-    {k:"Autre",l:"Autre",d:"à préciser",ab:"PLATRE"}]
+    {k:"Plaques",l:"Plaques de plâtre sans isolant",d:"",ab:"PLATRE",fam:"Plaques de plâtre",
+     ex:"plaques BA13 et chutes de placo, plaques hydrofuges (vertes) ou feu (roses), cloisons en plaques de plâtre",
+     no:"doublages collés à un isolant (polystyrène, laine) → Autre + remarque"},
+    {k:"Dalles",l:"Dalles de plafond sans isolant",d:"",ab:"PLATRE",fam:"Dalles de plafond",
+     ex:"dalles de faux plafond en plâtre (60×60, 60×120…), dalles décoratives en plâtre",
+     no:"dalles en fibre minérale ou laine de roche"},
+    {k:"Autre",l:"Autre",d:"à préciser",ab:"PLATRE",
+     ex:"carreaux de plâtre, staff, corniches et moulures, plâtre durci, plaques ou dalles avec isolant",
+     no:""}]
 };
+function natHelp(n,full){
+  if(!n)return "";
+  const titre=n.l+(n.d&&n.d!=="à préciser"?" – "+n.d:"");
+  return `<div class="exbox"><b>${esc(titre)}</b>${n.ex?`<div>Exemples : ${esc(n.ex)}</div>`:`<div class="muted">Exemples à compléter.</div>`}${n.no?`<div class="muted">Pas ici : ${esc(n.no)}</div>`:""}</div>`;
+}
 const MODES = {pese:"Pesé",compte:"Compté (abaque)",estime:"Estimé"};
 
 /* ================= STOCKAGE (IndexedDB + repli mémoire) ================= */
@@ -442,7 +468,7 @@ function openLigne(idx){
   const d=draft;
   const src=idx==null?null:d.lignes[idx];
   const L=src?JSON.parse(JSON.stringify(src)):{id:uid(),benne:d.bennes[0],nature:"",natureAutre:"",mode:d.refusPesee?"compte":"pese",objet:"",kgU:0,nombre:1,poids:0,photos:[]};
-  let q="";
+  let q="";let showEx=false;
   function abList(){const n=(NATURES[L.benne]||[]).find(x=>x.k===L.nature);if(!n||!n.ab)return[];let l=ABAQUES[n.ab]||[];if(n.fam)l=l.filter(x=>x.f===n.fam);return l}
   function calc(){if(L.mode==="compte")L.poids=Math.round(num(L.kgU)*num(L.nombre)*100)/100}
   function draw(){
@@ -452,9 +478,10 @@ function openLigne(idx){
     let fam="";
     openSheet(`<h3>${src?"Modifier":"Ajouter"} un objet</h3>
       ${d.bennes.length>1?`<label class="f">Benne</label><div class="chips">${d.bennes.map(b=>`<button class="chip ${benneCls(b)} ${L.benne===b?"on":""}" data-lb="${b}">${b}</button>`).join("")}</div>`:`<div class="muted">Benne <span class="tag ${benneCls(L.benne)}">${L.benne}</span></div>`}
-      <label class="f">Nature de l'objet</label>
-      <div class="chips">${nat.map(n=>`<button class="chip ${L.nature===n.k?"on":""}" data-nat="${n.k}" title="${esc(n.d)}">${esc(n.l)}${n.d&&L.benne==="Bois"?`<br><small style="font-size:11px;opacity:.8">${esc(n.d)}</small>`:""}</button>`).join("")}</div>
-      <input type="text" id="natAutre" class="${L.nature==="Autre"||L.nature==="DEIC"?"":"hidden"}" style="margin-top:8px" placeholder="Préciser la nature" value="${esc(L.natureAutre)}">
+      <div class="row" style="align-items:baseline"><label class="f" style="flex:1">Nature de l'objet</label><button class="linkbtn" id="exAll" style="flex:none">ⓘ ${showEx?"Masquer les exemples":"Voir les exemples"}</button></div>
+      <div class="chips">${nat.map(n=>`<button class="chip ${L.nature===n.k?"on":""}" data-nat="${n.k}">${esc(n.l)}${n.d&&L.benne==="Bois"&&n.d!=="à préciser"?`<br><small style="font-size:11px;opacity:.8">${esc(n.d.replace(" – à préciser",""))}</small>`:""}</button>`).join("")}</div>
+      ${showEx?nat.map(n=>natHelp(n)).join(""):natHelp(nat.find(n=>n.k===L.nature))}
+      <input type="text" id="natAutre" class="${L.nature==="Autre"?"":"hidden"}" style="margin-top:8px" placeholder="Préciser la nature" value="${esc(L.natureAutre)}">
       ${L.nature?`
       <label class="f">Méthode</label>
       <div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-mode="${k}" class="${L.mode===k?"on":""}">${v.split(" ")[0]}<small>${k==="pese"?"poids réel":k==="compte"?(hasAb?"nombre × abaque":"nombre × poids u."):"à l'œil"}</small></button>`).join("")}</div>
@@ -482,6 +509,7 @@ function openLigne(idx){
     S.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{L.objet=b.dataset.o;L.kgU=+b.dataset.kg;draw()});
     S.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{L.nombre=Math.max(0,num(L.nombre)+(+b.dataset.st));draw()});
     const on=(id,ev,fn)=>{const e=$(id);if(e)e[ev]=fn};
+    on("#exAll","onclick",()=>{showEx=!showEx;draw()});
     on("#natAutre","oninput",e=>L.natureAutre=e.target.value);
     on("#objLib","oninput",e=>L.objet=e.target.value);
     on("#kgU","oninput",e=>{L.kgU=num(e.target.value);calc();const r=S.querySelector(".result");if(r)r.innerHTML=`<span>${L.nombre||0} × ${String(L.kgU).replace(".",",")} kg</span><b>${kg(L.poids)}</b>`});
@@ -604,10 +632,13 @@ function renderReglages(){
     <button class="btn primary block" id="sSave" style="margin-top:14px">Enregistrer</button></div>
   <div class="card"><h2>Abaques Ecomaison utilisés</h2>
     <div class="muted">PMCB (éléments bois et plâtre) : ${ABAQUES.PMCB.length+ABAQUES.PLATRE.length} objets · DEA : ${ABAQUES.DEA.length} · ABJ : ${ABAQUES.ABJ.length} · JJ : ${ABAQUES.JJ.length}. Pas d'abaque pour DEIC et « Autre » : saisir un poids unitaire estimé.</div></div>
+  <div class="card"><h2>Aide : nature des objets</h2>
+    <div class="muted" style="margin-bottom:4px">Benne bois</div>${NATURES["Bois"].map(n=>natHelp(n)).join("")}
+    <div class="muted" style="margin:12px 0 4px">Benne plâtre</div>${NATURES["Plâtre"].map(n=>natHelp(n)).join("")}</div>
   <div class="card"><h2>Données</h2>
     <div class="muted" style="margin-bottom:10px">Les saisies restent sur cet appareil (fonctionne hors connexion). Exportez avant d'effacer.</div>
     <button class="btn danger block" id="sClear">Effacer toutes les saisies et photos</button></div>
-  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois & Plâtre · v1.3</div>`;
+  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois & Plâtre · v1.6</div>`;
   $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
   $("#sClear").onclick=async()=>{if(!(await ask("Effacer toutes les saisies et photos de cet appareil ?","Tout effacer")))return;await Store.clear("passages");await Store.clear("photos");toast("Données effacées");go("home")};
 }
@@ -616,7 +647,7 @@ function renderReglages(){
 (async()=>{
   await Store.open();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-  try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js")}catch(e){}
+  try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}})}catch(e){}
   if(!settings.site||!settings.operateur)go("reglages");else go("home");
 })();
 </script>
