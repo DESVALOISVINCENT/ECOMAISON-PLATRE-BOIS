@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Bennes Bois &amp; Plâtre — VerdiCité</title>
+<title>Bennes Bois, Plâtre &amp; Inertes — VerdiCité</title>
 <style>
 /* ===== Charte VerdiCité : modifier ces couleurs pour l'aligner sur l'appli ECOMAISON ===== */
 :root{
@@ -21,6 +21,7 @@
   --jaune:#edbf4c; --bleu:#2eb5e6;
   --bois:#edbf4c;  --bois-clair:#fbf2d8; --bois-txt:#8a6510;
   --platre:#2eb5e6; --platre-clair:#dff3fb; --platre-txt:#11739a;
+  --inertes:#8ec640; --inertes-clair:#eef6e2; --inertes-txt:#4f7a1a;
   --texte:#2e2e2e; --gris:#575757; --ligne:#e4e4e4; --fond:#f8f8f8; --blanc:#fff;
   --alerte:#c0392b; --orange:#d9822b;
   --r:14px;
@@ -43,6 +44,7 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;
 .chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
 .chip.bois.on{background:var(--bois);border-color:var(--bois);color:var(--texte)}
 .chip.platre.on{background:var(--platre);border-color:var(--platre);color:var(--texte)}
+.chip.inertes.on{background:var(--inertes);border-color:var(--inertes);color:var(--texte)}
 .chip.big{flex:1 1 40%;padding:16px 10px;font-size:16px;font-weight:600;border-radius:12px;text-align:center}
 .sub{margin-top:10px;padding:10px;border-radius:10px;background:var(--vert-clair)}
 input[type=text],input[type=number],input[type=search],select,textarea{width:100%;border:1.5px solid var(--ligne);border-radius:10px;padding:11px 12px;background:#fff;min-height:44px}
@@ -61,6 +63,7 @@ label.f{display:block;font-size:13px;color:var(--gris);margin:10px 0 4px}
 .row>*{flex:1}
 .hero{display:flex;flex-direction:column;gap:10px}
 .hero .btn{font-size:18px;min-height:64px}
+.hero .row .btn{font-size:16px;padding:10px 6px;white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:22px;color:var(--vert-fonce)}
@@ -79,6 +82,12 @@ label.f{display:block;font-size:13px;color:var(--gris);margin:10px 0 4px}
 .tag.pese{background:var(--vert-clair);color:#4f7a1a}
 .tag.compte{background:#fff3e0;color:#a35a12}
 .tag.estime{background:#fdecea;color:var(--alerte)}
+.tag.volume{background:#e8eaf6;color:#3949ab}
+.tag.inertes{background:var(--inertes-clair);color:var(--inertes-txt)}
+.ligne.inertes{border-left:5px solid var(--inertes)}
+.btn.inertes{background:var(--inertes);color:var(--texte)}
+.stat.inertes{border-top-color:var(--inertes)}.stat.inertes b{color:var(--inertes-txt)}
+.stats.s4{grid-template-columns:repeat(4,1fr)}.stats.s4 .stat b{font-size:19px}
 .tag.pro{background:#ede7f6;color:#5e35b1}
 .ligne{border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
 .ligne.bois{border-left:5px solid var(--bois)} .ligne.platre{border-left:5px solid var(--platre)}
@@ -138,7 +147,7 @@ table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
 <header class="top">
   <button class="back hidden" id="hdrBack" aria-label="Retour">‹</button>
   <div class="logo"><svg viewBox="0 0 249 208" width="44" height="37" role="img" aria-label="VerdiCité"><path fill="#2E2E2E" d="M26.8 119.4c-1.5 5-3 10.3-3.7 14.3-.7-4-2.3-9.3-3.7-14.3l-7.6-25.8H.7l16.5 51.1h11.6l16.6-51H34.3l-7.5 25.7ZM73.8 129.1V128c0-11-4.7-19.6-16.8-19.6-11 0-17.9 8.4-17.9 18.6 0 10.9 7.7 18.6 18.2 18.6 8.1 0 12-2.7 15.8-7.8l-6.8-4.9a9.7 9.7 0 0 1-8.4 4.4c-4 0-7.7-2.2-8.5-8h24.4ZM57 116.6a7 7 0 0 1 7 6.2H49.7c1-4.1 4-6.2 7.2-6.2ZM86.1 127.1c0-5.8 4.3-8.9 9.6-8.9v-10c-4.7 0-7.9 3-10 6.8.3-1.4.4-2.7.4-3.5v-2.4H76v35.6H86v-17.6ZM132 144.7V90h-10.3v22.7a14 14 0 0 0-10.4-4.4c-9.9 0-15.5 9-15.5 18.5 0 9.6 5.4 18.7 15.4 18.7 4.2 0 8-2 10.9-5.4v4.6h9.8Zm-18-8.3c-5.3 0-8-4.3-8-9.5s2.6-9.5 8-9.5c4.7 0 7.8 4 7.8 9.5 0 4.8-3.2 9.5-7.9 9.5ZM135.2 98.1c0 3.7 3 6.7 6.7 6.7 3.6 0 6.7-3 6.7-6.7 0-3.6-3-6.7-6.7-6.7s-6.7 3-6.7 6.7Zm11.8 46.6v-35.6h-10.5v35.6H147ZM56.3 196.7l-9.2-7.3a19 19 0 0 1-14 7c-10 0-17.7-8.1-17.7-18.8C15.4 167.2 23 159 33 159a19 19 0 0 1 13.7 6.7l9-7.7a28.5 28.5 0 0 0-22.6-10.4 30 30 0 0 0-30 30 29.8 29.8 0 0 0 53.1 19.1ZM62.6 153.4c0 4.2 3.5 7.7 7.7 7.7s7.8-3.5 7.8-7.7-3.6-7.7-7.8-7.7a7.8 7.8 0 0 0-7.7 7.7ZM76.2 207v-40.8h-12v40.8h12ZM83.9 166v11h5.7v30h11.7v-30h5.8v-11h-5.8v-14.5H89.6v14.6h-5.7ZM151.4 189v-1.4c0-12.6-5.5-22.4-19.3-22.4-12.6 0-20.5 9.6-20.5 21.2 0 12.6 8.8 21.4 20.8 21.4 9.3 0 13.8-3 18.1-8.9l-7.8-5.6c-2 3-5.1 5-9.6 5-4.7 0-8.9-2.5-9.7-9.3h28ZM134 144.1l-13 12.2 6 6.4 13-12.1-6-6.5Zm-2.1 30.6a8 8 0 0 1 8 7.1h-16.3c1.2-4.7 4.5-7 8.3-7Z"/><path fill="#8EC640" d="M185.8 53.3c-9 13.2-21.3 25-26.8 21.5-5.6-3.4-4.4-22.1-3.4-36 1-13.8 2-22.7 10.5-26.7 8.5-3.9 24.5-2.8 29.6 5.2 5 8-.8 22.6-9.9 36Z"/><path fill="#EDBF4C" d="M207 92.9c-16 1.3-32.8-.7-33.6-7.2-.9-6.5 14.4-17.4 25.8-25.4 11.4-7.9 19-12.7 27.4-8.7C235 55.8 244.2 69 241.2 78c-3 9-18 13.6-34.1 15Z"/><path fill="#2EB5E6" d="M195 132.7c-12.7-9.8-23.9-22.7-20-28 3.7-5.4 22.3-3.2 36.1-1.4 13.7 1.9 22.6 3.3 26 12 3.5 8.7 1.5 24.6-6.7 29.3-8.2 4.6-22.6-2.1-35.4-12Z"/></svg></div>
-  <h1 id="hdrTitle">Bennes Bois &amp; Plâtre<small id="hdrSub">VerdiCité</small></h1>
+  <h1 id="hdrTitle">Bennes Bois, Plâtre &amp; Inertes<small id="hdrSub">VerdiCité</small></h1>
 </header>
 
 <main id="view"></main>
@@ -166,7 +175,18 @@ const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const COMMUNES_N = COMMUNES.map(c=>[norm(c[1]),c]);
 const PRO_TYPES = ["Artisan","Autoentrepreneur","Entreprise du bâtiment","Services techniques publics","Suspicion de pro","Autre"];
 const MOTIFS = ["Travaux neufs","Rénovation","Débarras","Autre"];
-const VEHICULES = ["Voiture","Voiture + remorque","Utilitaire","Camion / benne","Autre"];
+const VEHICULES = [ // abaque volumes par catégorie de véhicule (m³) : seul / avec remorque
+  {k:"J1",l:"Voiture particulière (J1)",s:[0.3,0.5],r:[1,3],c:[300,800]},
+  {k:"UL2",l:"Utilitaire < 2 t",s:[3,6],r:[5,10],c:[700,1700]},
+  {k:"UL275",l:"Utilitaire 2 à 2,75 t",s:[8,12],r:[12,20],c:[1100,2100]},
+  {k:"PL",l:"Véhicule > 2,75 t (camion, grand utilitaire)",s:[15,20],r:[20,30],c:[1300,2800]},
+  {k:"Autre",l:"Autre véhicule",s:null,r:null,c:null}];
+// charge maximale de gravats (kg) : seul / avec remorque — modifiable dans Réglages
+const chargeMax=(k,rem)=>{const v=vehOf(k);if(!v||!v.c)return null;const o=(settings.charges||{})[k];const c=Array.isArray(o)&&o[0]>0&&o[1]>0?o:v.c;return rem?c[1]:c[0]};
+const vehOf=k=>VEHICULES.find(v=>v.k===k);
+const vehLabel=p=>{const v=vehOf(p.vehicule);return (v?v.l:(p.vehicule||""))+(p.remorque?" + remorque":"")};
+const REMPLISSAGE=[[0.25,"¼","quelques sacs ou seaux"],[0.5,"½","fond de coffre ou de caisse couvert"],[0.75,"¾","véhicule nettement chargé"],[1,"Plein","caisse pleine ou suspensions écrasées"]];
+const BENNES=["Bois","Plâtre","Inertes"];
 const NATURES = {
   "Bois":[
     {k:"PMCB",l:"PMCB",d:"Produits et matériaux de construction du bâtiment",ab:"PMCB",
@@ -196,14 +216,20 @@ const NATURES = {
      no:"dalles en fibre minérale ou laine de roche"},
     {k:"Autre",l:"Autre",d:"à préciser",ab:"PLATRE",
      ex:"carreaux de plâtre, staff, corniches et moulures, plâtre durci, plaques ou dalles avec isolant",
-     no:""}]
+     no:""}],
+  "Inertes":[
+    {k:"Gravats",l:"Gravats",d:"",ab:null,ex:"béton, briques, parpaings, tuiles, carrelage, faïence, mortier, ciment",no:"plâtre (→ benne plâtre)"},
+    {k:"Terre",l:"Terre et pierres",d:"",ab:null,ex:"terre, cailloux, pierres, sable, gravier",no:"déchets verts, souches"},
+    {k:"Melange",l:"Mélange d'inertes",d:"",ab:null,ex:"gravats et terre mélangés, déblais de chantier",no:""},
+    {k:"Autre",l:"Autre",d:"à préciser",ab:null,ex:"autres déchets inertes (vaisselle, verre plat, porcelaine sanitaire…)",no:""}]
 };
 function natHelp(n,full){
   if(!n)return "";
   const titre=n.l+(n.d&&n.d!=="à préciser"?" – "+n.d:"");
   return `<div class="exbox"><b>${esc(titre)}</b>${n.ex?`<div>Exemples : ${esc(n.ex)}</div>`:`<div class="muted">Exemples à compléter.</div>`}${n.no?`<div class="muted">Pas ici : ${esc(n.no)}</div>`:""}</div>`;
 }
-const MODES = {pese:"Pesé",compte:"Compté (abaque)",estime:"Estimé"};
+const MODES = {pese:"Pesé",compte:"Compté (abaque)",volume:"Chargement (véhicule)",estime:"Estimé"};
+const modesFor=b=>b==="Inertes"?["pese","volume","estime"]:["pese","compte","estime"];
 
 /* ================= STOCKAGE (IndexedDB + repli mémoire) ================= */
 const Store = (()=>{
@@ -234,6 +260,7 @@ const Store = (()=>{
 })();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let settings=LS.get("bbp-settings",{operateur:"",site:"",etude:""});
+if(!(settings.densite>0))settings.densite=1.5;
 const memSettings={...settings};
 
 /* ================= UTILITAIRES ================= */
@@ -246,7 +273,8 @@ const frDate=s=>s?s.split("-").reverse().join("/"):"";
 const kg=v=>(Math.round((+v||0)*10)/10).toLocaleString("fr-FR")+" kg";
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2200)}
-const benneCls=b=>b==="Bois"?"bois":"platre";
+const benneCls=b=>b==="Bois"?"bois":b==="Inertes"?"inertes":"platre";
+const fr=(v,d=1)=>(Math.round((+v||0)*10**d)/10**d).toLocaleString("fr-FR");
 const natLabel=(b,k)=>{const n=(NATURES[b]||[]).find(x=>x.k===k);return n?n.l:k};
 const totalPassage=p=>(p.lignes||[]).reduce((s,l)=>s+(+l.poids||0),0);
 const apporteurLabel=p=>p.apporteur==="Professionnel"?("Pro · "+(p.proType==="Autre"&&p.proAutre?p.proAutre:(p.proType||"?"))):(p.apporteur||"?");
@@ -291,9 +319,9 @@ $("#hdrBack").onclick=async()=>{if(draft&&draft._dirty&&!(await ask("Quitter san
 /* ================= ACCUEIL ================= */
 async function renderHome(){
   const sub=[settings.site||"Déchèterie non renseignée",settings.operateur].filter(Boolean).join(" · ");
-  setHeader("Bennes Bois & Plâtre",sub,false);
+  setHeader("Bennes Bois, Plâtre & Inertes",sub,false);
   const all=(await Store.all("passages")).filter(p=>p.date===today()).sort((a,b)=>b.n-a.n);
-  let kb=0,kp=0,pro=0;all.forEach(p=>{p.lignes.forEach(l=>{if(l.benne==="Bois")kb+=+l.poids||0;else kp+=+l.poids||0});if(p.apporteur==="Professionnel")pro++});
+  let kb=0,kp=0,ki=0,pro=0;all.forEach(p=>{p.lignes.forEach(l=>{if(l.benne==="Bois")kb+=+l.poids||0;else if(l.benne==="Inertes")ki+=+l.poids||0;else kp+=+l.poids||0});if(p.apporteur==="Professionnel")pro++});
   $("#view").innerHTML=`
   ${!settings.site||!settings.operateur?`<div class="warn" style="margin:0 0 12px">Renseignez la déchèterie et l'opérateur dans <b>Réglages</b> avant de commencer.</div>`:""}
   ${!Store.persistent?`<div class="warn" style="margin:0 0 12px">Stockage local indisponible dans cet aperçu : les saisies seront perdues à la fermeture. Utilisez la version installée.</div>`:""}
@@ -302,27 +330,30 @@ async function renderHome(){
     <div class="row">
       <button class="btn bois" data-new="Bois">＋ Bois</button>
       <button class="btn platre" data-new="Plâtre">＋ Plâtre</button>
+      <button class="btn inertes" data-new="Inertes">＋ Inertes</button>
     </div>
-    <button class="btn accent" data-new="Bois,Plâtre">＋ Bois et plâtre</button>
+    <button class="btn ghost" data-new="">＋ Apport sur plusieurs bennes</button>
   </div>
-  <div class="stats">
-    <div class="stat"><b>${all.length}</b><span>apports du jour<br>dont ${pro} pro</span></div>
+  <div class="stats s4">
+    <div class="stat"><b>${all.length}</b><span>apports<br>dont ${pro} pro</span></div>
     <div class="stat bois"><b>${Math.round(kb)}</b><span>kg bois</span></div>
     <div class="stat platre"><b>${Math.round(kp)}</b><span>kg plâtre</span></div>
+    <div class="stat inertes"><b>${Math.round(ki)}</b><span>kg inertes</span></div>
   </div>
   <div class="card"><h2>Apports du jour</h2>
     ${all.length?all.map(passCard).join('<hr style="border:0;border-top:1px solid var(--ligne);margin:10px 0">'):'<div class="empty">Aucun apport saisi aujourd\'hui.</div>'}
   </div>`;
-  document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>newPassage(b.dataset.new.split(",")));
+  document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>newPassage(b.dataset.new?b.dataset.new.split(","):[]));
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>editPassage(await Store.get("passages",b.dataset.open)));
 }
 function passCard(p){
   const modes=[...new Set(p.lignes.map(l=>l.mode))];
-  const nbObj=p.lignes.reduce((s,l)=>s+(+l.nombre||0),0);
+  const nbObj=p.lignes.reduce((s,l)=>s+(l.mode==="volume"?0:(+l.nombre||0)),0);
+  const vol=p.lignes.reduce((s,l)=>s+(l.mode==="volume"?(+l.volume||0):0),0);
   return `<div class="pass" data-open="${p.id}">
     <div class="n">${p.n}</div>
     <div class="t"><b>${esc(apporteurLabel(p))}</b>
-      <div>${p.heure}${p.commune?" · "+esc(p.commune):""} · ${esc(p.motif||"motif ?")} · ${nbObj} objet${nbObj>1?"s":""} ${p.photos.length+p.lignes.reduce((s,l)=>s+l.photos.length,0)?"· 📷":""}</div>
+      <div>${p.heure}${p.commune?" · "+esc(p.commune):""} · ${esc(p.motif||"motif ?")} · ${nbObj?nbObj+" objet"+(nbObj>1?"s":""):""}${vol?(nbObj?" + ":"")+fr(vol,2)+" m³":""} ${p.photos.length+p.lignes.reduce((s,l)=>s+l.photos.length,0)?"· 📷":""}</div>
       <div>${p.bennes.map(b=>`<span class="tag ${benneCls(b)}">${b}</span>`).join("")}${modes.map(m=>`<span class="tag ${m}">${MODES[m].split(" ")[0]}</span>`).join("")}</div>
     </div>
     <div class="kg">${kg(totalPassage(p))}</div></div>`;
@@ -336,7 +367,7 @@ async function newPassage(bennes){
   const all=(await Store.all("passages")).filter(p=>p.date===today());
   const n=all.reduce((m,p)=>Math.max(m,p.n),0)+1;
   draft={id:uid(),n,date:today(),heure:nowHM(),site:settings.site,operateur:settings.operateur,etude:settings.etude,
-    bennes:[...bennes],apporteur:"",proType:"",proAutre:"",commune:"",communeInsee:"",vehicule:"",motif:"",motifDetail:"",refusPesee:false,lignes:[],photos:[],remarque:"",_new:true};
+    bennes:[...bennes],remorque:false,apporteur:"",proType:"",proAutre:"",commune:"",communeInsee:"",vehicule:"",motif:"",motifDetail:"",refusPesee:false,lignes:[],photos:[],remarque:"",_new:true};
   renderPassage();
 }
 async function editPassage(p){if(!p)return;await loadCommunes();draft=JSON.parse(JSON.stringify(p));if(draft.commune==null)draft.commune="";if(draft.communeInsee==null)draft.communeInsee="";draft._new=false;renderPassage()}
@@ -348,7 +379,7 @@ function renderPassage(){
   const isPro=d.apporteur==="Professionnel";
   $("#view").innerHTML=`
   <div class="card"><h2><span class="num">1</span>Benne(s) concernée(s)</h2>
-    <div class="chips">${["Bois","Plâtre"].map(b=>`<button class="chip big ${benneCls(b)} ${d.bennes.includes(b)?"on":""}" data-benne="${b}">${b==="Bois"?"🪵 ":"◻ "}${b}</button>`).join("")}</div>
+    <div class="chips">${BENNES.map(b=>`<button class="chip big ${benneCls(b)} ${d.bennes.includes(b)?"on":""}" data-benne="${b}" style="flex:1 1 28%">${b}</button>`).join("")}</div>
   </div>
 
   <div class="card"><h2><span class="num">2</span>Catégorie d'apporteur</h2>
@@ -361,8 +392,9 @@ function renderPassage(){
       <label class="f" style="color:var(--texte);font-weight:600">${isPro?"Commune du chantier":"Commune de domicile"}</label>
       <div id="communeBox"></div>
     </div>
-    <label class="f">Véhicule (facultatif)</label>
-    <div class="chips">${VEHICULES.map(v=>`<button class="chip ${d.vehicule===v?"on":""}" data-veh="${v}" style="padding:8px 12px;min-height:38px;font-size:14px">${v}</button>`).join("")}</div>
+    <label class="f" ${d.bennes.includes("Inertes")?'style="color:var(--texte);font-weight:600"':""}>Véhicule${d.bennes.includes("Inertes")?" (sert à estimer le volume d'inertes)":" (facultatif)"}</label>
+    <div class="chips">${VEHICULES.map(v=>`<button class="chip ${d.vehicule===v.k?"on":""}" data-veh="${v.k}" style="padding:8px 12px;min-height:38px;font-size:14px">${esc(v.l)}</button>`).join("")}</div>
+    <label class="switch" style="background:#fff;border:1.5px solid var(--ligne)"><input type="checkbox" id="remorque" ${d.remorque?"checked":""}> Avec remorque</label>
   </div>
 
   <div class="card"><h2><span class="num">3</span>Motif du dépôt</h2>
@@ -394,6 +426,7 @@ function renderPassage(){
   V.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>{d.apporteur=b.dataset.app;if(d.apporteur!=="Professionnel"){d.proType="";d.proAutre=""}d._dirty=true;renderPassage()});
   V.querySelectorAll("[data-pro]").forEach(b=>b.onclick=()=>{d.proType=b.dataset.pro;d._dirty=true;renderPassage()});
   V.querySelectorAll("[data-veh]").forEach(b=>b.onclick=()=>{d.vehicule=d.vehicule===b.dataset.veh?"":b.dataset.veh;d._dirty=true;renderPassage()});
+  $("#remorque").onchange=e=>{d.remorque=e.target.checked;d._dirty=true};
   V.querySelectorAll("[data-motif]").forEach(b=>b.onclick=()=>{d.motif=b.dataset.motif;d._dirty=true;renderPassage()});
   $("#proAutre").oninput=e=>{d.proAutre=e.target.value;d._dirty=true};
   drawCommune();
@@ -410,9 +443,9 @@ const allPhotoIds=p=>[...p.photos,...p.lignes.flatMap(l=>l.photos)];
 function drawLignes(){
   const d=draft;const box=$("#lignes");
   box.innerHTML=d.lignes.length?d.lignes.map((l,i)=>`<div class="ligne ${benneCls(l.benne)}">
-    <div class="t"><b>${l.nombre||"–"} × ${esc(l.objet||natLabel(l.benne,l.nature))}</b>
+    <div class="t"><b>${l.mode==="volume"?esc(l.objet||natLabel(l.benne,l.nature))+" · ≈ "+fr(l.volume,2)+" m³":(l.nombre||"–")+" × "+esc(l.objet||natLabel(l.benne,l.nature))}</b>
       <span class="muted">${l.benne} · ${esc(natLabel(l.benne,l.nature))}${l.natureAutre?" ("+esc(l.natureAutre)+")":""}</span><br>
-      <span class="tag ${l.mode}">${MODES[l.mode]}</span>${l.mode==="compte"?`<span class="muted">${String(l.kgU).replace(".",",")} kg/u</span>`:""} ${l.photos.length?"📷"+l.photos.length:""}</div>
+      <span class="tag ${l.mode}">${MODES[l.mode]}</span>${l.mode==="compte"?`<span class="muted">${String(l.kgU).replace(".",",")} kg/u</span>`:""}${l.mode==="volume"?`<span class="muted">${esc(l.vehLib||"")} · chargé ${esc(l.rempLib||"")}</span>`:""} ${l.photos.length?"📷"+l.photos.length:""}</div>
     <b style="white-space:nowrap">${kg(l.poids)}</b>
     <button data-edit="${i}" aria-label="Modifier">✎</button></div>`).join(""):'<div class="empty" style="padding:10px">Aucun objet. Appuyez sur « Ajouter un objet ».</div>';
   box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openLigne(+b.dataset.edit));
@@ -459,6 +492,9 @@ async function savePassage(){
   if(!d.commune)return toast(d.apporteur==="Professionnel"?"Choisissez la commune du chantier":"Choisissez la commune de domicile");
   if(!d.motif)return toast("Indiquez le motif du dépôt");
   if(!d.lignes.length)return toast("Ajoutez au moins un objet déposé");
+  if(d.lignes.some(l=>l.mode==="volume")&&!d.vehicule)return toast("Indiquez le véhicule (estimation des inertes)");
+  {const c=chargeMax(d.vehicule,d.remorque);
+   d.lignes.forEach(l=>{if(l.mode!=="volume")return;if(c&&!l.volManuel&&l.remp)l.poids=Math.round(c*l.remp);l.vehLib=vehLabel(d);l.volume=Math.round(num(l.poids)/1000/(num(l.densite)||settings.densite)*100)/100})}
   const o={...d};delete o._dirty;delete o._new;o.maj=new Date().toISOString();
   await Store.put("passages",o);draft=null;toast("Apport n° "+o.n+" enregistré ✓");go("home");
 }
@@ -467,13 +503,21 @@ async function savePassage(){
 function openLigne(idx){
   const d=draft;
   const src=idx==null?null:d.lignes[idx];
-  const L=src?JSON.parse(JSON.stringify(src)):{id:uid(),benne:d.bennes[0],nature:"",natureAutre:"",mode:d.refusPesee?"compte":"pese",objet:"",kgU:0,nombre:1,poids:0,photos:[]};
+  const b0=d.bennes[0];
+  const L=src?JSON.parse(JSON.stringify(src)):{id:uid(),benne:b0,nature:"",natureAutre:"",mode:b0==="Inertes"?"volume":(d.refusPesee?"compte":"pese"),objet:"",kgU:0,nombre:1,poids:0,photos:[],remp:0,volume:0,volManuel:false,densite:settings.densite};
   let q="";let showEx=false;
   function abList(){const n=(NATURES[L.benne]||[]).find(x=>x.k===L.nature);if(!n||!n.ab)return[];let l=ABAQUES[n.ab]||[];if(n.fam)l=l.filter(x=>x.f===n.fam);return l}
-  function calc(){if(L.mode==="compte")L.poids=Math.round(num(L.kgU)*num(L.nombre)*100)/100}
+  function capa(){return chargeMax(d.vehicule,d.remorque)}
+  function calc(){
+    if(L.mode==="compte")L.poids=Math.round(num(L.kgU)*num(L.nombre)*100)/100;
+    if(L.mode==="volume"){const c=capa();if(!L.volManuel&&c&&L.remp)L.poids=Math.round(c*L.remp);L.densite=num(L.densite)||settings.densite;L.volume=Math.round(num(L.poids)/1000/L.densite*100)/100}
+  }
+  function volResult(){const c=capa();return `<span>${c&&L.remp&&!L.volManuel?fr(c,0)+" kg × "+(REMPLISSAGE.find(x=>x[0]===L.remp)||["",""])[1]:"Saisi"} · ≈ ${fr(L.volume,2)} m³</span><b>${kg(L.poids)}</b>`}
+  const on0=(id,ev,fn)=>{const e=$(id);if(e)e[ev]=fn};
   function draw(){
     const nat=NATURES[L.benne]||[];const ab=abList();const hasAb=ab.length>0;
-    if(L.mode==="compte")calc();
+    if(L.mode==="compte"||L.mode==="volume")calc();
+    const cap=capa();const veh=vehOf(d.vehicule);
     const filtered=ab.filter(x=>!q||(x.o+" "+x.f).toLowerCase().includes(q.toLowerCase()));
     let fam="";
     openSheet(`<h3>${src?"Modifier":"Ajouter"} un objet</h3>
@@ -484,17 +528,24 @@ function openLigne(idx){
       <input type="text" id="natAutre" class="${L.nature==="Autre"?"":"hidden"}" style="margin-top:8px" placeholder="Préciser la nature" value="${esc(L.natureAutre)}">
       ${L.nature?`
       <label class="f">Méthode</label>
-      <div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-mode="${k}" class="${L.mode===k?"on":""}">${v.split(" ")[0]}<small>${k==="pese"?"poids réel":k==="compte"?(hasAb?"nombre × abaque":"nombre × poids u."):"à l'œil"}</small></button>`).join("")}</div>
+      <div class="seg">${modesFor(L.benne).map(k=>`<button data-mode="${k}" class="${L.mode===k?"on":""}">${MODES[k].split(" ")[0]}<small>${k==="pese"?"poids réel":k==="compte"?(hasAb?"nombre × abaque":"nombre × poids u."):k==="volume"?"selon véhicule":"à l'œil"}</small></button>`).join("")}</div>
+      ${L.mode==="volume"?`
+        <div class="exbox" style="background:#f3f4fb;border-left-color:#3949ab">${veh?`<b>${esc(vehLabel(d))}</b>${cap?`Charge maximale de gravats retenue : ${fr(cap,0)} kg`:"Pas de charge de référence pour ce véhicule : saisissez le poids estimé."}`:`<b>Véhicule non renseigné</b>Choisissez le véhicule dans la carte « Catégorie d'apporteur » (et cochez la remorque le cas échéant).`}</div>
+        <label class="f">Taux de chargement du véhicule par ces inertes</label>
+        <div class="seg">${REMPLISSAGE.map(([v,t,h])=>`<button data-remp="${v}" class="${L.remp===v?"on":""}">${t}<small>${h}</small></button>`).join("")}</div>
+        <label class="f">Poids estimé (kg) ${L.volManuel?"— corrigé à la main":"— calculé, modifiable"}</label>
+        <input type="number" inputmode="decimal" step="10" id="vol" value="${L.poids||""}" placeholder="kg">
+        <div class="result" id="volRes">${volResult()}</div>`:""}
       ${L.mode==="compte"&&hasAb?`
         <label class="f">Objet (abaque Ecomaison)</label>
         <input type="search" id="abq" placeholder="Rechercher : porte, chevron, armoire…" value="${esc(q)}">
         <div class="abq">${filtered.map(x=>{const h=x.f!==fam?`<div class="fam">${esc(fam=x.f)}</div>`:"";return h+`<div class="it ${L.objet===x.o?"on":""}" data-o="${esc(x.o)}" data-kg="${x.kg}"><span>${esc(x.o)}${x.m?` <span class="muted">· ${esc(x.m)}</span>`:""}</span><b>${String(x.kg).replace(".",",")} kg</b></div>`}).join("")||'<div class="empty">Aucun objet trouvé</div>'}</div>`:""}
       ${L.mode==="compte"&&!hasAb?`<label class="f">Description de l'objet</label><input type="text" id="objLib" value="${esc(L.objet)}" placeholder="Ex. : palette, caisse, panneau…">
         <label class="f">Poids unitaire estimé (kg) — pas d'abaque pour cette nature</label><input type="number" inputmode="decimal" id="kgU" value="${L.kgU||""}">`:""}
-      ${L.mode!=="compte"?`<label class="f">Description de l'objet (facultatif)</label><input type="text" id="objLib" value="${esc(L.objet)}" placeholder="Ex. : chutes de chevrons, lot de plaques…">`:""}
-      <label class="f">Nombre d'objets</label>
-      <div class="stepper"><button data-st="-1">−</button><input type="number" inputmode="numeric" id="nb" value="${L.nombre}"><button data-st="1">＋</button></div>
-      ${L.mode!=="compte"?`<label class="f">${L.mode==="pese"?"Poids pesé (kg)":"Poids estimé (kg)"}</label><input type="number" inputmode="decimal" id="poids" value="${L.poids||""}" placeholder="kg">`:""}
+      ${L.mode!=="compte"?`<label class="f">Description (facultatif)</label><input type="text" id="objLib" value="${esc(L.objet)}" placeholder="${L.benne==="Inertes"?"Ex. : démolition de cloison, terrasse béton…":"Ex. : chutes de chevrons, lot de plaques…"}">`:""}
+      ${L.mode==="volume"?"":`<label class="f">Nombre d'objets${L.benne==="Inertes"?" (facultatif)":""}</label>
+      <div class="stepper"><button data-st="-1">−</button><input type="number" inputmode="numeric" id="nb" value="${L.nombre}"><button data-st="1">＋</button></div>`}
+      ${L.mode==="pese"||L.mode==="estime"?`<label class="f">${L.mode==="pese"?"Poids pesé (kg)":"Poids estimé (kg)"}</label><input type="number" inputmode="decimal" id="poids" value="${L.poids||""}" placeholder="kg">`:""}
       ${L.mode==="compte"?`<div class="result"><span>${L.nombre||0} × ${String(L.kgU||0).replace(".",",")} kg</span><b>${kg(L.poids)}</b></div>`:""}
       <label class="f">Photo de l'objet</label>
       <div class="photos" id="lPhotos"></div>`:'<div class="muted" style="margin-top:10px">Choisissez la nature de l\'objet.</div>'}
@@ -503,12 +554,14 @@ function openLigne(idx){
         <button class="btn primary" id="lOk" style="flex:2" ${L.nature?"":"disabled"}>Valider l'objet</button>
       </div>`);
     const S=$("#sheet");
-    S.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{if(L.benne!==b.dataset.lb){L.benne=b.dataset.lb;L.nature="";L.objet="";L.kgU=0}draw()});
+    S.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{if(L.benne!==b.dataset.lb){L.benne=b.dataset.lb;L.nature="";L.objet="";L.kgU=0;if(!modesFor(L.benne).includes(L.mode))L.mode=L.benne==="Inertes"?"volume":(d.refusPesee?"compte":"pese")}draw()});
     S.querySelectorAll("[data-nat]").forEach(b=>b.onclick=()=>{if(L.nature!==b.dataset.nat){L.nature=b.dataset.nat;L.objet="";L.kgU=0;q=""}draw()});
-    S.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{L.mode=b.dataset.mode;if(L.mode!=="compte"){L.kgU=0;if(abList().some(x=>x.o===L.objet))L.objet=""}else{L.poids=0}draw()});
+    S.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{L.mode=b.dataset.mode;if(L.mode!=="compte"){L.kgU=0;if(abList().some(x=>x.o===L.objet))L.objet=""}if(L.mode==="compte"||L.mode==="volume")L.poids=0;draw()});
+    S.querySelectorAll("[data-remp]").forEach(b=>b.onclick=()=>{L.remp=+b.dataset.remp;L.volManuel=false;draw()});
+    on0("#vol","oninput",e=>{L.poids=num(e.target.value);L.volManuel=true;calc();const r=$("#volRes");if(r)r.innerHTML=volResult()});
     S.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{L.objet=b.dataset.o;L.kgU=+b.dataset.kg;draw()});
     S.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{L.nombre=Math.max(0,num(L.nombre)+(+b.dataset.st));draw()});
-    const on=(id,ev,fn)=>{const e=$(id);if(e)e[ev]=fn};
+    const on=on0;
     on("#exAll","onclick",()=>{showEx=!showEx;draw()});
     on("#natAutre","oninput",e=>L.natureAutre=e.target.value);
     on("#objLib","oninput",e=>L.objet=e.target.value);
@@ -524,7 +577,13 @@ function openLigne(idx){
     on("#lDel","onclick",()=>{d.lignes.splice(idx,1);d._dirty=true;closeSheet();drawLignes()});
     on("#lOk","onclick",()=>{
       if((L.nature==="Autre"||L.nature==="DEIC")&&!L.natureAutre.trim()&&L.nature==="Autre")return toast("Précisez la nature");
-      if(!(num(L.nombre)>0))return toast("Indiquez le nombre d'objets");
+      if(L.mode==="volume"){
+        if(!d.vehicule){closeSheet();return toast("Choisissez d'abord le véhicule de l'usager")}
+        calc();if(!(num(L.poids)>0))return toast(capa()?"Choisissez le taux de chargement":"Saisissez le poids estimé");
+        const v=vehOf(d.vehicule);L.vehLib=vehLabel(d);L.rempLib=(REMPLISSAGE.find(x=>x[0]===L.remp)||[0,"—"])[1];L.nombre=0;
+        if(idx==null)d.lignes.push(L);else d.lignes[idx]=L;d._dirty=true;closeSheet();drawLignes();return;
+      }
+      if(L.benne!=="Inertes"&&!(num(L.nombre)>0))return toast("Indiquez le nombre d'objets");
       if(L.mode==="compte"){if(!(num(L.kgU)>0))return toast(abList().length?"Choisissez l'objet dans l'abaque":"Indiquez le poids unitaire estimé");calc()}
       else if(!(num(L.poids)>0))return toast(L.mode==="pese"?"Saisissez le poids pesé":"Saisissez le poids estimé");
       L.nombre=num(L.nombre);L.poids=num(L.poids);
@@ -542,11 +601,11 @@ async function renderSynth(){
   const P=synthScope==="jour"?all.filter(p=>p.date===today()):all;
   const lignes=P.flatMap(p=>p.lignes.map(l=>({...l,p})));
   const tot=lignes.reduce((s,l)=>s+l.poids,0)||0;
-  const group=(keyFn,rows,isPass)=>{const m=new Map();rows.forEach(r=>{const k=keyFn(r);const o=m.get(k)||{n:0,bois:0,platre:0,kg:0,obj:0};
+  const group=(keyFn,rows,isPass)=>{const m=new Map();rows.forEach(r=>{const k=keyFn(r);const o=m.get(k)||{n:0,bois:0,platre:0,inertes:0,kg:0,obj:0};
       if(isPass){o.n++;r.lignes.forEach(l=>{o[benneCls(l.benne)]+=l.poids;o.kg+=l.poids;o.obj+=l.nombre})}else{o.n++;o.kg+=r.poids;o.obj+=r.nombre;o[benneCls(r.benne)]+=r.poids}
       m.set(k,o)});return [...m.entries()].sort((a,b)=>b[1].kg-a[1].kg)};
-  const tbl=(title,rows,first,showN=true)=>`<div class="card"><h2>${title}</h2>${rows.length?`<table class="t"><tr><th>${first}</th>${showN?'<th class="r">Nb</th>':""}<th class="r">Objets</th><th class="r">Bois</th><th class="r">Plâtre</th><th class="r">%</th></tr>
-    ${rows.map(([k,o])=>`<tr><td>${esc(k)}<div class="bar"><i style="width:${tot?o.kg/tot*100:0}%"></i></div></td>${showN?`<td class="r">${o.n}</td>`:""}<td class="r">${o.obj}</td><td class="r">${Math.round(o.bois)}</td><td class="r">${Math.round(o.platre)}</td><td class="r">${tot?Math.round(o.kg/tot*100):0}%</td></tr>`).join("")}</table><div class="muted" style="margin-top:6px">Poids en kg</div>`:'<div class="empty">Pas de données</div>'}</div>`;
+  const tbl=(title,rows,first,showN=true)=>`<div class="card"><h2>${title}</h2>${rows.length?`<table class="t"><tr><th>${first}</th>${showN?'<th class="r">Nb</th>':""}<th class="r">Bois</th><th class="r">Plâtre</th><th class="r">Inertes</th><th class="r">%</th></tr>
+    ${rows.map(([k,o])=>`<tr><td>${esc(k)}<div class="bar"><i style="width:${tot?o.kg/tot*100:0}%"></i></div></td>${showN?`<td class="r">${o.n}</td>`:""}<td class="r">${Math.round(o.bois)}</td><td class="r">${Math.round(o.platre)}</td><td class="r">${Math.round(o.inertes)}</td><td class="r">${tot?Math.round(o.kg/tot*100):0}%</td></tr>`).join("")}</table><div class="muted" style="margin-top:6px">Poids en kg</div>`:'<div class="empty">Pas de données</div>'}</div>`;
   const byApp=group(p=>p.apporteur==="Professionnel"?"Pro – "+(p.proType||"?"):"Particulier",P,true);
   const byCat=group(p=>p.apporteur||"?",P,true);
   const byMotif=group(p=>p.motif||"?",P,true);
@@ -557,7 +616,8 @@ async function renderSynth(){
   const days=[...new Set(all.map(p=>p.date))].length;
   $("#view").innerHTML=`
     <div class="seg" style="margin-bottom:12px"><button data-sc="jour" class="${synthScope==="jour"?"on":""}">Aujourd'hui</button><button data-sc="tout" class="${synthScope==="tout"?"on":""}">Toute l'étude<small>${days} jour${days>1?"s":""}</small></button></div>
-    <div class="stats"><div class="stat"><b>${P.length}</b><span>apports</span></div><div class="stat bois"><b>${Math.round(lignes.filter(l=>l.benne==="Bois").reduce((s,l)=>s+l.poids,0))}</b><span>kg bois</span></div><div class="stat platre"><b>${Math.round(lignes.filter(l=>l.benne==="Plâtre").reduce((s,l)=>s+l.poids,0))}</b><span>kg plâtre</span></div></div>
+    <div class="stats s4"><div class="stat"><b>${P.length}</b><span>apports</span></div>${BENNES.map(b=>`<div class="stat ${benneCls(b)}"><b>${Math.round(lignes.filter(l=>l.benne===b).reduce((s,l)=>s+l.poids,0))}</b><span>kg ${b.toLowerCase()}</span></div>`).join("")}</div>
+    ${lignes.some(l=>l.mode==="volume")?`<div class="card"><h2>Inertes estimés au chargement</h2><div class="muted">${kg(lignes.filter(l=>l.mode==="volume").reduce((s,l)=>s+l.poids,0))} estimés d'après le véhicule et son taux de chargement, soit ≈ ${fr(lignes.filter(l=>l.mode==="volume").reduce((s,l)=>s+(+l.volume||0),0),2)} m³ (densité ${fr(settings.densite,2)} t/m³).</div></div>`:""}
     ${tbl("Particuliers / professionnels",byCat,"Catégorie")}
     ${tbl("Détail par type d'apporteur",byApp,"Apporteur")}
     ${tbl("Nature des objets",byNat,"Nature",false)}
@@ -584,12 +644,12 @@ async function makeZip(files){ // files: [{name, data:Uint8Array}] — ZIP sans 
 }
 function slug(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"site"}
 async function buildCSV(P,photoNames){
-  const H=["Date","Heure","Déchèterie","Opérateur","Étude","N° usager","Catégorie apporteur","Type de professionnel","Précision apporteur","Commune","Code INSEE","Type de commune","Véhicule","Motif","Détail motif","Refus pesée","Benne","Nature","Précision nature","Objet","Méthode","Nombre","Poids unitaire (kg)","Poids (kg)","Photos objet","Photos apport","Remarque"];
+  const H=["Date","Heure","Déchèterie","Opérateur","Étude","N° usager","Catégorie apporteur","Type de professionnel","Précision apporteur","Commune","Code INSEE","Type de commune","Véhicule","Remorque","Motif","Détail motif","Refus pesée","Benne","Nature","Précision nature","Objet","Méthode","Nombre","Poids unitaire (kg)","Taux de chargement","Charge max véhicule (kg)","Volume équivalent (m³)","Densité (t/m³)","Poids (kg)","Photos objet","Photos apport","Remarque"];
   const q=v=>{v=v==null?"":String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const n=v=>String(Math.round((+v||0)*1000)/1000).replace(".",",");
   const rows=[H];
   P.sort((a,b)=>(a.date+a.heure+String(a.n).padStart(4,"0")).localeCompare(b.date+b.heure+String(b.n).padStart(4,"0")));
-  for(const p of P)for(const l of p.lignes)rows.push([frDate(p.date),p.heure,p.site,p.operateur,p.etude,p.n,p.apporteur,p.proType,p.proAutre,p.commune||"",p.communeInsee||"",p.commune?(p.apporteur==="Professionnel"?"Chantier":"Domicile"):"",p.vehicule,p.motif,p.motifDetail,p.refusPesee?"Oui":"Non",l.benne,natLabel(l.benne,l.nature),l.natureAutre,l.objet,MODES[l.mode],n(l.nombre),l.mode==="compte"?n(l.kgU):"",n(l.poids),l.photos.map(id=>photoNames.get(id)).join(" "),p.photos.map(id=>photoNames.get(id)).join(" "),p.remarque]);
+  for(const p of P)for(const l of p.lignes)rows.push([frDate(p.date),p.heure,p.site,p.operateur,p.etude,p.n,p.apporteur,p.proType,p.proAutre,p.commune||"",p.communeInsee||"",p.commune?(p.apporteur==="Professionnel"?"Chantier":"Domicile"):"",vehLabel({vehicule:p.vehicule}),p.remorque?"Oui":"Non",p.motif,p.motifDetail,p.refusPesee?"Oui":"Non",l.benne,natLabel(l.benne,l.nature),l.natureAutre,l.objet,MODES[l.mode],l.mode==="volume"?"":n(l.nombre),l.mode==="compte"?n(l.kgU):"",l.mode==="volume"?(l.rempLib||""):"",l.mode==="volume"?(chargeMax(p.vehicule,p.remorque)||""):"",l.mode==="volume"?n(l.volume):"",l.mode==="volume"?n(l.densite):"",n(l.poids),l.photos.map(id=>photoNames.get(id)).join(" "),p.photos.map(id=>photoNames.get(id)).join(" "),p.remarque]);
   return "﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n");
 }
 async function exportData(withPhotos,scope){
@@ -628,18 +688,23 @@ function renderReglages(){
   <div class="card"><h2>Étude en cours</h2>
     <label class="f">Déchèterie</label><input type="text" id="sSite" value="${esc(settings.site)}" placeholder="Nom de la déchèterie">
     <label class="f">Opérateur</label><input type="text" id="sOp" value="${esc(settings.operateur)}" placeholder="Prénom Nom">
+    <label class="f">Densité des inertes (t/m³) — sert à donner un volume équivalent</label><input type="number" inputmode="decimal" step="0.05" id="sDens" value="${settings.densite}">
     <label class="f">Étude / client (facultatif)</label><input type="text" id="sEt" value="${esc(settings.etude)}" placeholder="Ex. : Ecomaison – caractérisation bennes">
     <button class="btn primary block" id="sSave" style="margin-top:14px">Enregistrer</button></div>
   <div class="card"><h2>Abaques Ecomaison utilisés</h2>
     <div class="muted">PMCB (éléments bois et plâtre) : ${ABAQUES.PMCB.length+ABAQUES.PLATRE.length} objets · DEA : ${ABAQUES.DEA.length} · ABJ : ${ABAQUES.ABJ.length} · JJ : ${ABAQUES.JJ.length}. Pas d'abaque pour DEIC et « Autre » : saisir un poids unitaire estimé.</div></div>
   <div class="card"><h2>Aide : nature des objets</h2>
     <div class="muted" style="margin-bottom:4px">Benne bois</div>${NATURES["Bois"].map(n=>natHelp(n)).join("")}
-    <div class="muted" style="margin:12px 0 4px">Benne plâtre</div>${NATURES["Plâtre"].map(n=>natHelp(n)).join("")}</div>
+    <div class="muted" style="margin:12px 0 4px">Benne plâtre</div>${NATURES["Plâtre"].map(n=>natHelp(n)).join("")}
+    <div class="muted" style="margin:12px 0 4px">Benne inertes</div>${NATURES["Inertes"].map(n=>natHelp(n)).join("")}</div>
+  <div class="card"><h2>Inertes : charge maximale par véhicule (kg)</h2>
+    <table class="t"><tr><th>Véhicule</th><th class="r">Seul</th><th class="r">+ remorque</th></tr>${VEHICULES.filter(v=>v.c).map(v=>{const c=[chargeMax(v.k,false),chargeMax(v.k,true)];return `<tr><td>${esc(v.l)}</td><td class="r"><input type="number" inputmode="numeric" step="50" data-cm="${v.k}" data-i="0" value="${c[0]}" style="width:84px;text-align:right;min-height:38px;padding:6px 8px"></td><td class="r"><input type="number" inputmode="numeric" step="50" data-cm="${v.k}" data-i="1" value="${c[1]}" style="width:84px;text-align:right;min-height:38px;padding:6px 8px"></td></tr>`}).join("")}</table>
+    <div class="muted" style="margin-top:6px">Poids d'inertes = charge maximale × taux de chargement (¼, ½, ¾, plein). Valeurs modifiables, enregistrées avec le bouton ci-dessus.</div></div>
   <div class="card"><h2>Données</h2>
     <div class="muted" style="margin-bottom:10px">Les saisies restent sur cet appareil (fonctionne hors connexion). Exportez avant d'effacer.</div>
     <button class="btn danger block" id="sClear">Effacer toutes les saisies et photos</button></div>
-  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois & Plâtre · v1.6</div>`;
-  $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
+  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois, Plâtre & Inertes · v1.8</div>`;
+  $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim(),densite:num($("#sDens").value)||1.5,charges:(()=>{const o={};document.querySelectorAll("[data-cm]").forEach(i=>{const k=i.dataset.cm;o[k]=o[k]||[chargeMax(k,false),chargeMax(k,true)];if(num(i.value)>0)o[k][+i.dataset.i]=num(i.value)});return o})()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
   $("#sClear").onclick=async()=>{if(!(await ask("Effacer toutes les saisies et photos de cet appareil ?","Tout effacer")))return;await Store.clear("passages");await Store.clear("photos");toast("Données effacées");go("home")};
 }
 
