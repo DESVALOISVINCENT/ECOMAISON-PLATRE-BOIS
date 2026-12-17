@@ -260,7 +260,7 @@ const Store = (()=>{
 })();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let settings=LS.get("bbp-settings",{operateur:"",site:"",etude:""});
-if(!(settings.densite>0))settings.densite=1.5;
+if(!(settings.densite>0)||(!settings.densV2&&settings.densite===1.5)){settings.densite=1;settings.densV2=true;LS.set("bbp-settings",settings)}
 const memSettings={...settings};
 
 /* ================= UTILITAIRES ================= */
@@ -703,8 +703,8 @@ function renderReglages(){
   <div class="card"><h2>Données</h2>
     <div class="muted" style="margin-bottom:10px">Les saisies restent sur cet appareil (fonctionne hors connexion). Exportez avant d'effacer.</div>
     <button class="btn danger block" id="sClear">Effacer toutes les saisies et photos</button></div>
-  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois, Plâtre & Inertes · v1.8</div>`;
-  $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim(),densite:num($("#sDens").value)||1.5,charges:(()=>{const o={};document.querySelectorAll("[data-cm]").forEach(i=>{const k=i.dataset.cm;o[k]=o[k]||[chargeMax(k,false),chargeMax(k,true)];if(num(i.value)>0)o[k][+i.dataset.i]=num(i.value)});return o})()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
+  <div class="muted" style="text-align:center">VerdiCité · Bennes Bois, Plâtre & Inertes · v1.9</div>`;
+  $("#sSave").onclick=()=>{settings={site:$("#sSite").value.trim(),operateur:$("#sOp").value.trim(),etude:$("#sEt").value.trim(),densite:num($("#sDens").value)||1,densV2:true,charges:(()=>{const o={};document.querySelectorAll("[data-cm]").forEach(i=>{const k=i.dataset.cm;o[k]=o[k]||[chargeMax(k,false),chargeMax(k,true)];if(num(i.value)>0)o[k][+i.dataset.i]=num(i.value)});return o})()};LS.set("bbp-settings",settings);toast("Réglages enregistrés");go("home")};
   $("#sClear").onclick=async()=>{if(!(await ask("Effacer toutes les saisies et photos de cet appareil ?","Tout effacer")))return;await Store.clear("passages");await Store.clear("photos");toast("Données effacées");go("home")};
 }
 
